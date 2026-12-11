@@ -8,7 +8,7 @@ Dieser Test liefert der Geschäftsleitung die Grundlage für den Entscheid, ob d
 
 - **Testobjekt:** Zeiterfassungssystem einer Engineering-Firma mit rund 50 Mitarbeitenden. Version und Build werden beim ersten Testlauf festgehalten.
 - **Testgrundlage:** Aufgabenstellung, Aussagen aus dem ersten Auftraggebergespräch, vorhandene Dokumentation. Wo diese fehlt, gelten die Annahmen aus Abschnitt 8.
-- **Teststufe:** unabhängiger System- und Abnahmetest auf dem Testserver, als Black-Box-Test über Oberfläche und Schnittstelle.
+- **Teststufe:** unabhängiger System- und Abnahmetest in der tatsächlichen Gruppen-Umgebung (bereitgestellte Kopie des Produktivsystems), als Black-Box-Test über Oberfläche und Schnittstelle.
 - **Nicht im Umfang:** Code-Review, Penetrationstest, Backup und Wiederherstellung, Datenmigration, Schnittstellen zu Lohnsystemen, rechtliche Beurteilung (Arbeitsgesetz, Datenschutz).
 
 ## 2 Erwartungen des Auftraggebers als prüfbare Kriterien
@@ -68,11 +68,11 @@ Für alle Läufe gilt: 0 verlorene und 0 doppelte Buchungen. Nach jedem Lauf wir
 
 Playwright, k6 und die API-Prüfungen setzen eine Web-Anwendung mit HTTP-Schnittstelle voraus (Annahme A1).
 
-## 5 Testumgebung und Testdaten mit Sollwerten
+## 5 Tatsächliche Gruppen-Umgebung und Testdaten mit Sollwerten
 
-Alle Abrechnungstests rechnen mit November 2026: 21 Arbeitstage, 100 % entsprechen 8:24 pro Tag (42-Stunden-Woche). Es werden nur synthetische Daten verwendet.
+Alle Abrechnungstests rechnen mit November 2026: 21 Arbeitstage, 100 % entsprechen 8:24 pro Tag (42-Stunden-Woche). Die Umgebung enthält eine Kopie des Produktivsystems mit Daten bis und mit November und umfasst alle 50 Mitarbeitenden. Für die Testfälle dürfen ausschliesslich freigegebene Testkonten und Testdaten verwendet werden. Bestehende Daten der Mitarbeitenden dürfen nicht verändert oder gelöscht werden.
 
-**Umgebung:** Testserver, Windows-Notebook mit aktuellem Chrome und Edge, je ein iPhone und ein Android-Gerät. Version, Build, Browser, Geräte, Netz und Konfiguration werden je Testlauf protokolliert.
+**Umgebung:** tatsächliche Gruppen-Umgebung (Kopie des Produktivsystems mit Daten bis und mit November und allen 50 Mitarbeitenden), Windows-Notebook mit aktuellem Chrome und Edge, je ein iPhone und ein Android-Gerät. Version, Build, Browser, Geräte, Netz und Konfiguration werden je Testlauf protokolliert.
 
 | Konto | Rolle und Pensum | Projekt | Sollrechte |
 | --- | --- | --- | --- |
@@ -116,7 +116,7 @@ Alle Abrechnungstests rechnen mit November 2026: 21 Arbeitstage, 100 % entsprech
 | Fehlerfall | Ende vor Beginn; Dauer 0 oder −1; 24:01; Text «abc»; leeres Projekt; 31.11.; überlappende Buchung; Kommentar Maximallänge + 1 |
 | Sonderzeichen | «Müller-Žić», `<script>alert(1)</script>`, `' OR '1'='1` |
 
-**Ausgangszustand wiederherstellen:** vorzugsweise Datenbank-Snapshot nach dem Befüllen. Falls nicht möglich, löscht und erstellt ein Skript die Daten der Testkonten neu. Erfassungs- und Fehlertests buchen nur im Dezember, damit die November-Sollwerte unberührt bleiben.
+**Ausgangszustand wiederherstellen:** Nur für ausdrücklich freigegebene Testkonten und Testdaten darf ein Snapshot oder ein Befüllungsskript verwendet werden. Es dürfen keine bestehenden Mitarbeitendendaten zurückgesetzt, gelöscht oder überschrieben werden. Erfassungs- und Fehlertests erfolgen ausschliesslich mit freigegebenen Testkonten.
 
 ## 6 Testfälle
 
@@ -171,7 +171,7 @@ Die 24 Testfälle laufen in der Reihenfolge der Tabellen. Jeder startet im Ausga
 | LA-02 | A | 50 virtuelle Benutzer, gleicher Ablauf | Grenzwerte Spitzenlauf |
 | LA-03 | A | 20 virtuelle Benutzer, 60 Minuten | Grenzwerte Dauerlauf |
 
-Die Lasttests laufen zuletzt, auf eigenen Konten und Projekten, und nur nach Freigabe durch den Betreiber des Testservers.
+Die Lasttests laufen zuletzt, ausschliesslich mit dafür freigegebenen Konten und Projekten und nur nach ausdrücklicher Freigabe durch den Betreiber der tatsächlichen Gruppen-Umgebung. Ohne diese Freigabe werden keine Lasttests durchgeführt.
 
 ## 7 Durchführung, Fehlermanagement, Empfehlung
 
@@ -186,7 +186,7 @@ Bis zur Abgabe bleiben ab dem 11.12. neun Tage. Bei Zeitnot fallen zuerst BE-01 
 | 18.12. | Nachtest der Korrekturen und Regression (ZE-01, ZE-02, AB-01, AB-02, RR-04, RR-05) |
 | 19.–20.12. | Schlussbericht und Abgabe |
 
-**Start:** Testserver erreichbar, Version bekannt, Konten und Daten angelegt, Smoke-Test (ZE-01) bestanden.
+**Start:** Tatsächliche Gruppen-Umgebung erreichbar, Version bekannt, freigegebene Testkonten und Testdaten vorhanden, Smoke-Test (ZE-01) bestanden.
 
 **Abbruch:** Anmeldung oder Speichern fällt aus, oder Testdaten werden fremdverändert. Der Stand wird protokolliert und gemeldet.
 
@@ -224,7 +224,7 @@ Der Schlussbericht zeigt je Risiko: geprüfte Fälle, Ergebnisse, offene Fehler,
 ### Ausführungshinweise
 
 1. Stand der Skripte aus dem Projektordner beziehen. Adresse und Passwörter in einer lokalen Konfigurationsdatei setzen, nicht im Skript.
-2. Ausgangszustand herstellen (Snapshot oder Befüllungsskript) und die November-Stunden je Konto kontrollieren (ma100 176:24, ma80 127:00, ma60 109:12).
+2. Freigegebene Testdaten vorbereiten und die November-Sollwerte kontrollieren (ma100 176:24, ma80 127:00, ma60 109:12). Bestehende Daten der 50 Mitarbeitenden dürfen dabei nicht verändert werden.
 3. Automatisierte Fälle mit `npx playwright test` und `k6 run <skript>` starten, manuelle Fälle nach Abschnitt 6.
 4. Ergebnisse, Berichte und Screenshots im Ordner des Testlaufs ablegen.
 
