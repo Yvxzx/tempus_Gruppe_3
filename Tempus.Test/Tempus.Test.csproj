@@ -12,11 +12,8 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\Tempus.Core\Tempus.Core.csproj" />
-    </ItemGroup>
-
-    <ItemGroup>
-        <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+        <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting"/>
+        <ProjectReference Include="../Tempus.Core/Tempus.Core.csproj" />
     </ItemGroup>
 
 </Project>
