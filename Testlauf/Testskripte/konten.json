@@ -1,0 +1,252 @@
+[
+ {
+  "login": "nora.keller",
+  "rolle": "Mitarbeit",
+  "la01": false
+ },
+ {
+  "login": "luca.meier",
+  "rolle": "Mitarbeit",
+  "la01": false
+ },
+ {
+  "login": "samira.frei",
+  "rolle": "Projektleitung",
+  "la01": true
+ },
+ {
+  "login": "andrea.schmid",
+  "rolle": "Administration",
+  "la01": false
+ },
+ {
+  "login": "elena.rossi",
+  "rolle": "HR",
+  "la01": true
+ },
+ {
+  "login": "mara.vogel",
+  "rolle": "Projektleitung",
+  "la01": true
+ },
+ {
+  "login": "jonas.baumann",
+  "rolle": "Entwicklungsleitung",
+  "la01": false
+ },
+ {
+  "login": "rafael.costa",
+  "rolle": "Projektleitung",
+  "la01": true
+ },
+ {
+  "login": "martina.mueller",
+  "rolle": "HR",
+  "la01": true
+ },
+ {
+  "login": "martina.mueller2",
+  "rolle": "Mitarbeit",
+  "la01": false
+ },
+ {
+  "login": "stefan.meier",
+  "rolle": "Mitarbeit",
+  "la01": false
+ },
+ {
+  "login": "stefan.meier2",
+  "rolle": "Mitarbeit",
+  "la01": false
+ },
+ {
+  "login": "chiara.bernasconi",
+  "rolle": "Mitarbeit",
+  "la01": false
+ },
+ {
+  "login": "dario.huber",
+  "rolle": "Mitarbeit",
+  "la01": false
+ },
+ {
+  "login": "aylin.yilmaz",
+  "rolle": "Mitarbeit",
+  "la01": false
+ },
+ {
+  "login": "silvan.brunner",
+  "rolle": "Mitarbeit",
+  "la01": true
+ },
+ {
+  "login": "lea.morel",
+  "rolle": "Mitarbeit",
+  "la01": true
+ },
+ {
+  "login": "noemi.gasser",
+  "rolle": "Mitarbeit",
+  "la01": true
+ },
+ {
+  "login": "david.kuenzler",
+  "rolle": "Mitarbeit",
+  "la01": true
+ },
+ {
+  "login": "valentina.bianchi",
+  "rolle": "Mitarbeit",
+  "la01": true
+ },
+ {
+  "login": "jan.widmer",
+  "rolle": "Mitarbeit",
+  "la01": true
+ },
+ {
+  "login": "miriam.graf",
+  "rolle": "Mitarbeit",
+  "la01": true
+ },
+ {
+  "login": "fabian.suter",
+  "rolle": "Mitarbeit",
+  "la01": true
+ },
+ {
+  "login": "sara.haddad",
+  "rolle": "Mitarbeit",
+  "la01": true
+ },
+ {
+  "login": "tim.albrecht",
+  "rolle": "Mitarbeit",
+  "la01": true
+ },
+ {
+  "login": "olivia.zeller",
+  "rolle": "Mitarbeit",
+  "la01": true
+ },
+ {
+  "login": "pascal.lehmann",
+  "rolle": "Mitarbeit",
+  "la01": true
+ },
+ {
+  "login": "elif.demir",
+  "rolle": "Mitarbeit",
+  "la01": true
+ },
+ {
+  "login": "simon.rueegg",
+  "rolle": "Mitarbeit",
+  "la01": true
+ },
+ {
+  "login": "laura.fontana",
+  "rolle": "Mitarbeit",
+  "la01": true
+ },
+ {
+  "login": "benjamin.ott",
+  "rolle": "Mitarbeit",
+  "la01": false
+ },
+ {
+  "login": "amelie.dubois",
+  "rolle": "Mitarbeit",
+  "la01": false
+ },
+ {
+  "login": "tobias.faessler",
+  "rolle": "Mitarbeit",
+  "la01": false
+ },
+ {
+  "login": "linda.ackermann",
+  "rolle": "Mitarbeit",
+  "la01": false
+ },
+ {
+  "login": "enzo.ricci",
+  "rolle": "Mitarbeit",
+  "la01": false
+ },
+ {
+  "login": "melanie.egger",
+  "rolle": "Mitarbeit",
+  "la01": false
+ },
+ {
+  "login": "levin.ammann",
+  "rolle": "Mitarbeit",
+  "la01": false
+ },
+ {
+  "login": "selina.buechel",
+  "rolle": "Mitarbeit",
+  "la01": false
+ },
+ {
+  "login": "adrian.moser",
+  "rolle": "Mitarbeit",
+  "la01": false
+ },
+ {
+  "login": "nadine.wyss",
+  "rolle": "Mitarbeit",
+  "la01": false
+ },
+ {
+  "login": "matteo.deluca",
+  "rolle": "Mitarbeit",
+  "la01": false
+ },
+ {
+  "login": "jasmin.hofer",
+  "rolle": "Mitarbeit",
+  "la01": false
+ },
+ {
+  "login": "lukas.steiner",
+  "rolle": "Mitarbeit",
+  "la01": false
+ },
+ {
+  "login": "ana.petrovic",
+  "rolle": "Mitarbeit",
+  "la01": false
+ },
+ {
+  "login": "celine.favre",
+  "rolle": "Mitarbeit",
+  "la01": false
+ },
+ {
+  "login": "nico.wenger",
+  "rolle": "Mitarbeit",
+  "la01": false
+ },
+ {
+  "login": "vanessa.roth",
+  "rolle": "Mitarbeit",
+  "la01": false
+ },
+ {
+  "login": "manuel.ziegler",
+  "rolle": "Mitarbeit",
+  "la01": false
+ },
+ {
+  "login": "eva.hartmann",
+  "rolle": "Mitarbeit",
+  "la01": false
+ },
+ {
+  "login": "florian.baer",
+  "rolle": "Mitarbeit",
+  "la01": false
+ }
+]

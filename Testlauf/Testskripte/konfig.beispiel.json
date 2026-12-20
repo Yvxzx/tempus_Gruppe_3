@@ -1,0 +1,14 @@
+{
+  "basis": "http://127.0.0.1:5184",
+  "passwort": "Tempus-Demo26!",
+  "konten": {
+    "admin": "admin",
+    "dario": "dario.huber",
+    "nora": "nora.keller",
+    "elena": "elena.rossi",
+    "samira": "samira.frei",
+    "stefan": "stefan.meier"
+  },
+  "projekt_gamma_id": 0,
+  "ids": {"aylin_id": 0, "stefan_id": 0, "stefan2_id": 0, "fremde_buchung_id": 0}
+}

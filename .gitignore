@@ -24,3 +24,7 @@ Thumbs.db
 *.pfx
 *.p12
 *.key
+
+# Testlauf: lokale Konfiguration (enthält Passwort). Ergebnisse und Referenzexport werden bewusst mit abgegeben.
+Testlauf/Testskripte/konfig.json
+Testlauf/Testskripte/__pycache__/
