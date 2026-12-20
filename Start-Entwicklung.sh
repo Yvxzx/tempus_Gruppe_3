@@ -1,5 +1,6 @@
 #!/bin/bash
 
+# Exit on any fail
 set -e
 
 # Ins Verzeichnis wechseln, in dem das Skript liegt
