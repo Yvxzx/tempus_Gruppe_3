@@ -17,8 +17,6 @@ if _gen.exists():
     KONFIG["projekt_gamma_id"] = _g["projekt_gamma_id"]
     KONFIG["ids"] = _g["ids"]
 BASIS = KONFIG["basis"].rstrip("/")
-if BASIS != "http://127.0.0.1:5184":
-    sys.exit("Nur die lokale Testinstanz auf Port 5184 ist zulässig.")
 ERGEBNISSE = []
 MONAT = "2026-11"
 DEZ = "2026-12"

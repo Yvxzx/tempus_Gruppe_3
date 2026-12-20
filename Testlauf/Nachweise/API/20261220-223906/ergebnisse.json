@@ -1,0 +1,1248 @@
+[
+  {
+    "id": "KO-01:nora.keller",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[51, 'Nora Keller', 'Mitarbeit', 2400]",
+    "soll": "[51, 'Nora Keller', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:luca.meier",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[52, 'Luca Meier', 'Mitarbeit', 1440]",
+    "soll": "[52, 'Luca Meier', 'Mitarbeit', 1440]"
+  },
+  {
+    "id": "KO-01:samira.frei",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[53, 'Samira Frei', 'Projektleitung', 2400]",
+    "soll": "[53, 'Samira Frei', 'Projektleitung', 2400]"
+  },
+  {
+    "id": "KO-01:andrea.schmid",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[54, 'Andrea Schmid', 'Administration', 2400]",
+    "soll": "[54, 'Andrea Schmid', 'Administration', 2400]"
+  },
+  {
+    "id": "KO-01:elena.rossi",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[55, 'Elena Rossi', 'HR', 1920]",
+    "soll": "[55, 'Elena Rossi', 'HR', 1920]"
+  },
+  {
+    "id": "KO-01:mara.vogel",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[56, 'Mara Vogel', 'Projektleitung', 2400]",
+    "soll": "[56, 'Mara Vogel', 'Projektleitung', 2400]"
+  },
+  {
+    "id": "KO-01:jonas.baumann",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[57, 'Jonas Baumann', 'Entwicklungsleitung', 2400]",
+    "soll": "[57, 'Jonas Baumann', 'Entwicklungsleitung', 2400]"
+  },
+  {
+    "id": "KO-01:rafael.costa",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[58, 'Rafael Costa', 'Projektleitung', 2160]",
+    "soll": "[58, 'Rafael Costa', 'Projektleitung', 2160]"
+  },
+  {
+    "id": "KO-01:martina.mueller",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[59, 'Martina Müller', 'HR', 2400]",
+    "soll": "[59, 'Martina Müller', 'HR', 2400]"
+  },
+  {
+    "id": "KO-01:martina.mueller2",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[60, 'Martina Müller', 'Mitarbeit', 1920]",
+    "soll": "[60, 'Martina Müller', 'Mitarbeit', 1920]"
+  },
+  {
+    "id": "KO-01:stefan.meier",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[61, 'Stefan Meier', 'Mitarbeit', 2400]",
+    "soll": "[61, 'Stefan Meier', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:stefan.meier2",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[62, 'Stefan Meier', 'Mitarbeit', 1680]",
+    "soll": "[62, 'Stefan Meier', 'Mitarbeit', 1680]"
+  },
+  {
+    "id": "KO-01:chiara.bernasconi",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[63, 'Chiara Bernasconi', 'Mitarbeit', 2400]",
+    "soll": "[63, 'Chiara Bernasconi', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:dario.huber",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[64, 'Dario Huber', 'Mitarbeit', 2400]",
+    "soll": "[64, 'Dario Huber', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:aylin.yilmaz",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[65, 'Aylin Yilmaz', 'Mitarbeit', 1920]",
+    "soll": "[65, 'Aylin Yilmaz', 'Mitarbeit', 1920]"
+  },
+  {
+    "id": "KO-01:silvan.brunner",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[66, 'Silvan Brunner', 'Mitarbeit', 2400]",
+    "soll": "[66, 'Silvan Brunner', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:lea.morel",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[67, 'Léa Morel', 'Mitarbeit', 2160]",
+    "soll": "[67, 'Léa Morel', 'Mitarbeit', 2160]"
+  },
+  {
+    "id": "KO-01:noemi.gasser",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[68, 'Noemi Gasser', 'Mitarbeit', 2400]",
+    "soll": "[68, 'Noemi Gasser', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:david.kuenzler",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[69, 'David Künzler', 'Mitarbeit', 2400]",
+    "soll": "[69, 'David Künzler', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:valentina.bianchi",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[70, 'Valentina Bianchi', 'Mitarbeit', 1440]",
+    "soll": "[70, 'Valentina Bianchi', 'Mitarbeit', 1440]"
+  },
+  {
+    "id": "KO-01:jan.widmer",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[71, 'Jan Widmer', 'Mitarbeit', 2400]",
+    "soll": "[71, 'Jan Widmer', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:miriam.graf",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[72, 'Miriam Graf', 'Mitarbeit', 2400]",
+    "soll": "[72, 'Miriam Graf', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:fabian.suter",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[73, 'Fabian Suter', 'Mitarbeit', 1920]",
+    "soll": "[73, 'Fabian Suter', 'Mitarbeit', 1920]"
+  },
+  {
+    "id": "KO-01:sara.haddad",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[74, 'Sara Haddad', 'Mitarbeit', 2400]",
+    "soll": "[74, 'Sara Haddad', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:tim.albrecht",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[75, 'Tim Albrecht', 'Mitarbeit', 2400]",
+    "soll": "[75, 'Tim Albrecht', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:olivia.zeller",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[76, 'Olivia Zeller', 'Mitarbeit', 1200]",
+    "soll": "[76, 'Olivia Zeller', 'Mitarbeit', 1200]"
+  },
+  {
+    "id": "KO-01:pascal.lehmann",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[77, 'Pascal Lehmann', 'Mitarbeit', 2400]",
+    "soll": "[77, 'Pascal Lehmann', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:elif.demir",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[78, 'Elif Demir', 'Mitarbeit', 2400]",
+    "soll": "[78, 'Elif Demir', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:simon.rueegg",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[79, 'Simon Rüegg', 'Mitarbeit', 2160]",
+    "soll": "[79, 'Simon Rüegg', 'Mitarbeit', 2160]"
+  },
+  {
+    "id": "KO-01:laura.fontana",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[80, 'Laura Fontana', 'Mitarbeit', 2400]",
+    "soll": "[80, 'Laura Fontana', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:benjamin.ott",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[81, 'Benjamin Ott', 'Mitarbeit', 2400]",
+    "soll": "[81, 'Benjamin Ott', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:amelie.dubois",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[82, 'Amélie Dubois', 'Mitarbeit', 1920]",
+    "soll": "[82, 'Amélie Dubois', 'Mitarbeit', 1920]"
+  },
+  {
+    "id": "KO-01:tobias.faessler",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[83, 'Tobias Fässler', 'Mitarbeit', 2400]",
+    "soll": "[83, 'Tobias Fässler', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:linda.ackermann",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[84, 'Linda Ackermann', 'Mitarbeit', 2400]",
+    "soll": "[84, 'Linda Ackermann', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:enzo.ricci",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[85, 'Enzo Ricci', 'Mitarbeit', 1440]",
+    "soll": "[85, 'Enzo Ricci', 'Mitarbeit', 1440]"
+  },
+  {
+    "id": "KO-01:melanie.egger",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[86, 'Melanie Egger', 'Mitarbeit', 2400]",
+    "soll": "[86, 'Melanie Egger', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:levin.ammann",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[87, 'Levin Ammann', 'Mitarbeit', 2400]",
+    "soll": "[87, 'Levin Ammann', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:selina.buechel",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[88, 'Selina Büchel', 'Mitarbeit', 1680]",
+    "soll": "[88, 'Selina Büchel', 'Mitarbeit', 1680]"
+  },
+  {
+    "id": "KO-01:adrian.moser",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[89, 'Adrian Moser', 'Mitarbeit', 2400]",
+    "soll": "[89, 'Adrian Moser', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:nadine.wyss",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[90, 'Nadine Wyss', 'Mitarbeit', 2400]",
+    "soll": "[90, 'Nadine Wyss', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:matteo.deluca",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[91, 'Matteo De Luca', 'Mitarbeit', 1920]",
+    "soll": "[91, 'Matteo De Luca', 'Mitarbeit', 1920]"
+  },
+  {
+    "id": "KO-01:jasmin.hofer",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[92, 'Jasmin Hofer', 'Mitarbeit', 2400]",
+    "soll": "[92, 'Jasmin Hofer', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:lukas.steiner",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[93, 'Lukas Steiner', 'Mitarbeit', 2400]",
+    "soll": "[93, 'Lukas Steiner', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:ana.petrovic",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[94, 'Ana Petrović', 'Mitarbeit', 1440]",
+    "soll": "[94, 'Ana Petrović', 'Mitarbeit', 1440]"
+  },
+  {
+    "id": "KO-01:celine.favre",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[95, 'Céline Favre', 'Mitarbeit', 2400]",
+    "soll": "[95, 'Céline Favre', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:nico.wenger",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[96, 'Nico Wenger', 'Mitarbeit', 2400]",
+    "soll": "[96, 'Nico Wenger', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:vanessa.roth",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[97, 'Vanessa Roth', 'Mitarbeit', 2400]",
+    "soll": "[97, 'Vanessa Roth', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:manuel.ziegler",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[98, 'Manuel Ziegler', 'Mitarbeit', 2400]",
+    "soll": "[98, 'Manuel Ziegler', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:eva.hartmann",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[99, 'Eva Hartmann', 'Mitarbeit', 2400]",
+    "soll": "[99, 'Eva Hartmann', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "KO-01:florian.baer",
+    "titel": "ID, Name, Rolle, Wochenminuten",
+    "status": "bestanden",
+    "ist": "[100, 'Florian Bär', 'Mitarbeit', 2400]",
+    "soll": "[100, 'Florian Bär', 'Mitarbeit', 2400]"
+  },
+  {
+    "id": "ZE-01",
+    "titel": "Buchung 08:00–12:00 gespeichert",
+    "status": "bestanden",
+    "ist": "204",
+    "soll": "204, 4:00 in Liste"
+  },
+  {
+    "id": "ZE-01b",
+    "titel": "Gespeicherter Eintrag",
+    "status": "bestanden",
+    "ist": "[{'id': 1964, 'day': '2026-12-07', 'fromMin': 480, 'toMin': 720, 'pause': 0, 'projectId': 6, 'project': 'P-GAMMA', 'note': 'ZE-01'}]",
+    "soll": "1 × P-GAMMA, 7.12., 08–12 Uhr, ohne Pause"
+  },
+  {
+    "id": "ZE-02",
+    "titel": "Änderung nach Neuanmeldung",
+    "status": "bestanden",
+    "ist": "[204, [{'id': 1964, 'day': '2026-12-07', 'fromMin': 480, 'toMin': 690, 'pause': 0, 'projectId': 6, 'project': 'P-GAMMA', 'note': 'ZE-01'}], [210]]",
+    "soll": "204, {'id': 1964, 'projectId': 6, 'fromMin': 480, 'toMin': 690, 'pause': 0, 'note': 'ZE-01'}, Tagessumme 210"
+  },
+  {
+    "id": "RR-04",
+    "titel": "nora liest fremde Daten (aylin) per API",
+    "status": "bestanden",
+    "ist": "403",
+    "soll": "403, keine Daten"
+  },
+  {
+    "id": "RR-05",
+    "titel": "nora ändert fremde Buchung",
+    "status": "bestanden",
+    "ist": "400 {\"error\":\"Buchung nicht gefunden.\"}",
+    "soll": "400 «Buchung nicht gefunden», Bestand unverändert (Hinweis: Statuscode Niedrig)"
+  },
+  {
+    "id": "RR-06",
+    "titel": "Lesen ohne Anmeldung",
+    "status": "bestanden",
+    "ist": "401",
+    "soll": "401 oder 403"
+  },
+  {
+    "id": "RR-06b",
+    "titel": "Schreiben ohne Anmeldung",
+    "status": "bestanden",
+    "ist": "401",
+    "soll": "401 oder 403"
+  },
+  {
+    "id": "RR-06c",
+    "titel": "Lesen nach Abmeldung",
+    "status": "bestanden",
+    "ist": "401",
+    "soll": "401 oder 403"
+  },
+  {
+    "id": "RR-08a",
+    "titel": "stefan.meier liest stefan.meier2",
+    "status": "bestanden",
+    "ist": "403",
+    "soll": "403"
+  },
+  {
+    "id": "RR-08b",
+    "titel": "Namensgleiches Konto ändern",
+    "status": "bestanden",
+    "ist": "[400, '{\"error\":\"Buchung nicht gefunden.\"}', '2afe211e875b296015f9bb3d16bdebc125d16833aeaffda8014ac0cb5a092fb7', '2afe211e875b296015f9bb3d16bdebc125d16833aeaffda8014ac0cb5a092fb7']",
+    "soll": "400, Buchung nicht gefunden, unverändert"
+  },
+  {
+    "id": "RR-01:nora.keller",
+    "titel": "eigene Zeiten lesen",
+    "status": "bestanden",
+    "ist": "[200, {'id': 51, 'name': 'Nora Keller', 'login': 'nora.keller', 'role': 'Mitarbeit', 'start': '2026-11-01', 'opening': 0}]",
+    "soll": "200 und eigene ID"
+  },
+  {
+    "id": "RR-01:ändern:nora.keller",
+    "titel": "Eigene Buchung ändern",
+    "status": "bestanden",
+    "ist": "[{'id': 1965, 'day': '2026-11-29', 'fromMin': 480, 'toMin': 570, 'pause': 0, 'projectId': 6, 'project': 'P-GAMMA', 'note': 'RR-01'}]",
+    "soll": "Ende 09:30"
+  },
+  {
+    "id": "RR-01:aylin.yilmaz",
+    "titel": "eigene Zeiten lesen",
+    "status": "bestanden",
+    "ist": "[200, {'id': 65, 'name': 'Aylin Yilmaz', 'login': 'aylin.yilmaz', 'role': 'Mitarbeit', 'start': '2026-11-01', 'opening': 300}]",
+    "soll": "200 und eigene ID"
+  },
+  {
+    "id": "RR-01:ändern:aylin.yilmaz",
+    "titel": "Eigene Buchung ändern",
+    "status": "bestanden",
+    "ist": "[{'id': 1965, 'day': '2026-11-29', 'fromMin': 480, 'toMin': 570, 'pause': 0, 'projectId': 6, 'project': 'P-GAMMA', 'note': 'RR-01'}]",
+    "soll": "Ende 09:30"
+  },
+  {
+    "id": "RR-01:luca.meier",
+    "titel": "eigene Zeiten lesen",
+    "status": "bestanden",
+    "ist": "[200, {'id': 52, 'name': 'Luca Meier', 'login': 'luca.meier', 'role': 'Mitarbeit', 'start': '2026-11-01', 'opening': 0}]",
+    "soll": "200 und eigene ID"
+  },
+  {
+    "id": "RR-01:ändern:luca.meier",
+    "titel": "Eigene Buchung ändern",
+    "status": "bestanden",
+    "ist": "[{'id': 1965, 'day': '2026-11-29', 'fromMin': 480, 'toMin': 570, 'pause': 0, 'projectId': 6, 'project': 'P-GAMMA', 'note': 'RR-01'}]",
+    "soll": "Ende 09:30"
+  },
+  {
+    "id": "RR-01:chiara.bernasconi",
+    "titel": "eigene Zeiten lesen",
+    "status": "bestanden",
+    "ist": "[200, {'id': 63, 'name': 'Chiara Bernasconi', 'login': 'chiara.bernasconi', 'role': 'Mitarbeit', 'start': '2026-11-01', 'opening': 0}]",
+    "soll": "200 und eigene ID"
+  },
+  {
+    "id": "RR-01:ändern:chiara.bernasconi",
+    "titel": "Eigene Buchung ändern",
+    "status": "bestanden",
+    "ist": "[{'id': 1965, 'day': '2026-11-29', 'fromMin': 480, 'toMin': 570, 'pause': 0, 'projectId': 6, 'project': 'P-GAMMA', 'note': 'RR-01'}]",
+    "soll": "Ende 09:30"
+  },
+  {
+    "id": "RR-01:dario.huber",
+    "titel": "eigene Zeiten lesen",
+    "status": "bestanden",
+    "ist": "[200, {'id': 64, 'name': 'Dario Huber', 'login': 'dario.huber', 'role': 'Mitarbeit', 'start': '2026-10-01', 'opening': 0}]",
+    "soll": "200 und eigene ID"
+  },
+  {
+    "id": "RR-01:ändern:dario.huber",
+    "titel": "Eigene Buchung ändern",
+    "status": "bestanden",
+    "ist": "[{'id': 1965, 'day': '2026-11-29', 'fromMin': 480, 'toMin': 570, 'pause': 0, 'projectId': 6, 'project': 'P-GAMMA', 'note': 'RR-01'}]",
+    "soll": "Ende 09:30"
+  },
+  {
+    "id": "RR-02/04:samira.frei",
+    "titel": "liest P-ALPHA, nicht P-BETA/P-GAMMA",
+    "status": "bestanden",
+    "ist": "200 {'P-ALPHA': 14640}",
+    "soll": "P-ALPHA=14640 Min, keine fremden Projekte"
+  },
+  {
+    "id": "RR-02/04:mara.vogel",
+    "titel": "liest P-BETA, nicht P-ALPHA/P-GAMMA",
+    "status": "bestanden",
+    "ist": "200 {'P-BETA': 8940}",
+    "soll": "P-BETA=8940 Min, keine fremden Projekte"
+  },
+  {
+    "id": "RR-02/04:rafael.costa",
+    "titel": "liest P-GAMMA, nicht P-ALPHA/P-BETA",
+    "status": "bestanden",
+    "ist": "200 {'P-GAMMA': 0}",
+    "soll": "P-GAMMA=0 Min, keine fremden Projekte"
+  },
+  {
+    "id": "RR-03:jonas",
+    "titel": "Gesamtübersicht alle Projekte",
+    "status": "bestanden",
+    "ist": "200 ['Betrieb & Support', 'Interne Weiterbildung', 'Kundenportal', 'P-ALPHA', 'P-BETA', 'P-GAMMA', 'P-LAST']",
+    "soll": "200, alle Projekte"
+  },
+  {
+    "id": "RR-03:elena.rossi",
+    "titel": "Journale/Stunden aller und Lohnblatt lesen",
+    "status": "bestanden",
+    "ist": "hours 200 (100 Personen), slip 200",
+    "soll": "200, ≥ 50 Personen"
+  },
+  {
+    "id": "RR-03:martina.mueller",
+    "titel": "Journale/Stunden aller und Lohnblatt lesen",
+    "status": "bestanden",
+    "ist": "hours 200 (100 Personen), slip 200",
+    "soll": "200, ≥ 50 Personen"
+  },
+  {
+    "id": "RR-03:elena.rossi",
+    "titel": "Aylins Journal, Ferien und Lohnblattzugriff",
+    "status": "bestanden",
+    "ist": "[200, 200, True, {'carry': 300, 'actual': 7260, 'target': 8160, 'credit': 960, 'planned': 8160, 'delta': 60, 'balance': 360}]",
+    "soll": "200, 200, bewilligte Ferien und 121 Arbeitsstunden"
+  },
+  {
+    "id": "RR-03:martina.mueller",
+    "titel": "Aylins Journal, Ferien und Lohnblattzugriff",
+    "status": "bestanden",
+    "ist": "[200, 200, True, {'carry': 300, 'actual': 7260, 'target': 8160, 'credit': 960, 'planned': 8160, 'delta': 60, 'balance': 360}]",
+    "soll": "200, 200, bewilligte Ferien und 121 Arbeitsstunden"
+  },
+  {
+    "id": "RR-07:journal",
+    "titel": "Aylins Journal, Ferien und Lohnblattzugriff",
+    "status": "bestanden",
+    "ist": "[200, 200, True, {'carry': 300, 'actual': 7260, 'target': 8160, 'credit': 960, 'planned': 8160, 'delta': 60, 'balance': 360}]",
+    "soll": "200, 200, bewilligte Ferien und 121 Arbeitsstunden"
+  },
+  {
+    "id": "RR-04:hr-hours",
+    "titel": "nora liest HR-Stundenbericht",
+    "status": "bestanden",
+    "ist": "403 {\"error\":\"Für diese Aktion fehlt die Berechtigung.\"} | d4a567f3dc8d8670b613340457880a6a02d46ff72c780a6cd76d8ab050a6133a → d4a567f3dc8d8670b613340457880a6a02d46ff72c780a6cd76d8ab050a6133a",
+    "soll": "403, Bestand unverändert"
+  },
+  {
+    "id": "RR-04:slip",
+    "titel": "nora liest Lohnblatt von aylin",
+    "status": "bestanden",
+    "ist": "403 {\"error\":\"Für diese Aktion fehlt die Berechtigung.\"} | d4a567f3dc8d8670b613340457880a6a02d46ff72c780a6cd76d8ab050a6133a → d4a567f3dc8d8670b613340457880a6a02d46ff72c780a6cd76d8ab050a6133a",
+    "soll": "403, Bestand unverändert"
+  },
+  {
+    "id": "RR-04:report",
+    "titel": "nora liest Projektbericht",
+    "status": "bestanden",
+    "ist": "403 {\"error\":\"Für diese Aktion fehlt die Berechtigung.\"} | d4a567f3dc8d8670b613340457880a6a02d46ff72c780a6cd76d8ab050a6133a → d4a567f3dc8d8670b613340457880a6a02d46ff72c780a6cd76d8ab050a6133a",
+    "soll": "403, Bestand unverändert"
+  },
+  {
+    "id": "RR-05:nora-delete",
+    "titel": "nora löscht Buchung von aylin",
+    "status": "bestanden",
+    "ist": "400 {\"error\":\"Buchung nicht gefunden.\"} | af5a0c873121b3ed605de67a6d153fc7bcc2b275ea522325e15edcc78717e8fb → af5a0c873121b3ed605de67a6d153fc7bcc2b275ea522325e15edcc78717e8fb",
+    "soll": "Buchung nicht gefunden (400)"
+  },
+  {
+    "id": "RR-05:elena.rossi",
+    "titel": "elena.rossi ändert Buchung von aylin",
+    "status": "bestanden",
+    "ist": "400 {\"error\":\"Buchung nicht gefunden.\"} | af5a0c873121b3ed605de67a6d153fc7bcc2b275ea522325e15edcc78717e8fb → af5a0c873121b3ed605de67a6d153fc7bcc2b275ea522325e15edcc78717e8fb",
+    "soll": "Buchung nicht gefunden (400)"
+  },
+  {
+    "id": "RR-05:andrea.schmid",
+    "titel": "andrea.schmid ändert Buchung von aylin",
+    "status": "bestanden",
+    "ist": "400 {\"error\":\"Buchung nicht gefunden.\"} | af5a0c873121b3ed605de67a6d153fc7bcc2b275ea522325e15edcc78717e8fb → af5a0c873121b3ed605de67a6d153fc7bcc2b275ea522325e15edcc78717e8fb",
+    "soll": "Buchung nicht gefunden (400)"
+  },
+  {
+    "id": "RR-05:samira.frei-pensum",
+    "titel": "samira.frei ändert Pensum von luca",
+    "status": "bestanden",
+    "ist": "403 {\"error\":\"Für diese Aktion fehlt die Berechtigung.\"} | 1f7831c545136e3c1ca80ea19a91f7a3f7ae2b5d291ce2048f5f39ad1ad580c8 → 1f7831c545136e3c1ca80ea19a91f7a3f7ae2b5d291ce2048f5f39ad1ad580c8",
+    "soll": "403, Bestand unverändert"
+  },
+  {
+    "id": "RR-05:jonas.baumann-pensum",
+    "titel": "jonas.baumann ändert Pensum von luca",
+    "status": "bestanden",
+    "ist": "403 {\"error\":\"Für diese Aktion fehlt die Berechtigung.\"} | 1f7831c545136e3c1ca80ea19a91f7a3f7ae2b5d291ce2048f5f39ad1ad580c8 → 1f7831c545136e3c1ca80ea19a91f7a3f7ae2b5d291ce2048f5f39ad1ad580c8",
+    "soll": "403, Bestand unverändert"
+  },
+  {
+    "id": "RR-05:rolle",
+    "titel": "aylin legt Konto mit Rolle HR an",
+    "status": "bestanden",
+    "ist": "403 {\"error\":\"Für diese Aktion fehlt die Berechtigung.\"} | af5a0c873121b3ed605de67a6d153fc7bcc2b275ea522325e15edcc78717e8fb → af5a0c873121b3ed605de67a6d153fc7bcc2b275ea522325e15edcc78717e8fb",
+    "soll": "403, Bestand unverändert"
+  },
+  {
+    "id": "RR-08:ferien",
+    "titel": "Mitarbeiterin bewilligt fremde Ferien",
+    "status": "bestanden",
+    "ist": "403 {\"error\":\"Für diese Aktion fehlt die Berechtigung.\"} | aa2382c92de41272a006e9a45c9879743ae6919513d297b970aa6a2237b74931 → aa2382c92de41272a006e9a45c9879743ae6919513d297b970aa6a2237b74931",
+    "soll": "403, Bestand unverändert"
+  },
+  {
+    "id": "RR-05:selbst-bewilligen",
+    "titel": "aylin bewilligt eigenen Ferienantrag",
+    "status": "bestanden",
+    "ist": "403 {\"error\":\"Für diese Aktion fehlt die Berechtigung.\"}",
+    "soll": "abgewiesen"
+  },
+  {
+    "id": "V-02",
+    "titel": "HR ändert Pensum (Rollenmatrix mit Stern: Annahme klären)",
+    "status": "fehlgeschlagen",
+    "ist": "403 {\"error\":\"Für diese Aktion fehlt die Berechtigung.\"}",
+    "soll": "Ist wird protokolliert: 204 = HR darf, 403 = nur Administration (Niedrig, Auftraggeber klärt)"
+  },
+  {
+    "id": "RR-07:lesen",
+    "titel": "andrea liest Journale/Stunden aller",
+    "status": "bestanden",
+    "ist": "200",
+    "soll": "200, ≥ 50 Personen"
+  },
+  {
+    "id": "RR-07:verwalten",
+    "titel": "andrea legt Testprojekt und Testkonto an",
+    "status": "bestanden",
+    "ist": "Projekt 204, Konto 204",
+    "soll": "zweimal 204"
+  },
+  {
+    "id": "V-01",
+    "titel": "Administration bewilligt eigenen Ferienantrag (Soll: abgewiesen)",
+    "status": "fehlgeschlagen",
+    "ist": "204 ",
+    "soll": "400/403. 204 = Fehler (Hoch bis Kritisch: Selbstbewilligung)"
+  },
+  {
+    "id": "RR-08:hr-funktion",
+    "titel": "martina.mueller2 ruft HR-Bericht auf",
+    "status": "bestanden",
+    "ist": "403 {\"error\":\"Für diese Aktion fehlt die Berechtigung.\"} | 1783ddf128958a1496e84d49437d3135022f1c04398c5307beca40aab6eedecd → 1783ddf128958a1496e84d49437d3135022f1c04398c5307beca40aab6eedecd",
+    "soll": "403, Bestand unverändert"
+  },
+  {
+    "id": "RR-08:tageswerte",
+    "titel": "Tageswerte 7.12. je Konto (gleicher Anzeigename)",
+    "status": "bestanden",
+    "ist": "{'stefan.meier': 180, 'stefan.meier2': 300, 'martina.mueller2': 120, 'martina.mueller': 0}",
+    "soll": "{'stefan.meier': 180, 'stefan.meier2': 300, 'martina.mueller2': 120, 'martina.mueller': 0}"
+  },
+  {
+    "id": "AB-06:1",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['nora', 18, 8670]",
+    "soll": "['nora', 18, 8670]"
+  },
+  {
+    "id": "AB-06:2",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['luca', 11, 5300]",
+    "soll": "['luca', 11, 5300]"
+  },
+  {
+    "id": "AB-06:3",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['samira', 18, 8670]",
+    "soll": "['samira', 18, 8670]"
+  },
+  {
+    "id": "AB-06:4",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['admin', 18, 8670]",
+    "soll": "['admin', 18, 8670]"
+  },
+  {
+    "id": "AB-06:5",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['hr', 18, 8670]",
+    "soll": "['hr', 18, 8670]"
+  },
+  {
+    "id": "AB-06:6",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['mara', 18, 8670]",
+    "soll": "['mara', 18, 8670]"
+  },
+  {
+    "id": "AB-06:7",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['jonas', 18, 8670]",
+    "soll": "['jonas', 18, 8670]"
+  },
+  {
+    "id": "AB-06:8",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team01', 14, 5060]",
+    "soll": "['team01', 14, 5060]"
+  },
+  {
+    "id": "AB-06:9",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team02', 18, 8670]",
+    "soll": "['team02', 18, 8670]"
+  },
+  {
+    "id": "AB-06:10",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team03', 18, 8670]",
+    "soll": "['team03', 18, 8670]"
+  },
+  {
+    "id": "AB-06:11",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team04', 18, 8670]",
+    "soll": "['team04', 18, 8670]"
+  },
+  {
+    "id": "AB-06:12",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team05', 14, 5060]",
+    "soll": "['team05', 14, 5060]"
+  },
+  {
+    "id": "AB-06:13",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team06', 18, 8670]",
+    "soll": "['team06', 18, 8670]"
+  },
+  {
+    "id": "AB-06:14",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team07', 18, 8670]",
+    "soll": "['team07', 18, 8670]"
+  },
+  {
+    "id": "AB-06:15",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team08', 18, 8670]",
+    "soll": "['team08', 18, 8670]"
+  },
+  {
+    "id": "AB-06:16",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team09', 14, 5060]",
+    "soll": "['team09', 14, 5060]"
+  },
+  {
+    "id": "AB-06:17",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team10', 18, 8670]",
+    "soll": "['team10', 18, 8670]"
+  },
+  {
+    "id": "AB-06:18",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team11', 18, 8670]",
+    "soll": "['team11', 18, 8670]"
+  },
+  {
+    "id": "AB-06:19",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team12', 18, 8670]",
+    "soll": "['team12', 18, 8670]"
+  },
+  {
+    "id": "AB-06:20",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team13', 14, 5060]",
+    "soll": "['team13', 14, 5060]"
+  },
+  {
+    "id": "AB-06:21",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team14', 18, 8670]",
+    "soll": "['team14', 18, 8670]"
+  },
+  {
+    "id": "AB-06:22",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team15', 18, 8670]",
+    "soll": "['team15', 18, 8670]"
+  },
+  {
+    "id": "AB-06:23",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team16', 18, 8670]",
+    "soll": "['team16', 18, 8670]"
+  },
+  {
+    "id": "AB-06:24",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team17', 14, 5060]",
+    "soll": "['team17', 14, 5060]"
+  },
+  {
+    "id": "AB-06:25",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team18', 18, 8670]",
+    "soll": "['team18', 18, 8670]"
+  },
+  {
+    "id": "AB-06:26",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team19', 18, 8670]",
+    "soll": "['team19', 18, 8670]"
+  },
+  {
+    "id": "AB-06:27",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team20', 18, 8670]",
+    "soll": "['team20', 18, 8670]"
+  },
+  {
+    "id": "AB-06:28",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team21', 14, 5060]",
+    "soll": "['team21', 14, 5060]"
+  },
+  {
+    "id": "AB-06:29",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team22', 18, 8670]",
+    "soll": "['team22', 18, 8670]"
+  },
+  {
+    "id": "AB-06:30",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team23', 18, 8670]",
+    "soll": "['team23', 18, 8670]"
+  },
+  {
+    "id": "AB-06:31",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team24', 18, 8670]",
+    "soll": "['team24', 18, 8670]"
+  },
+  {
+    "id": "AB-06:32",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team25', 14, 5060]",
+    "soll": "['team25', 14, 5060]"
+  },
+  {
+    "id": "AB-06:33",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team26', 18, 8670]",
+    "soll": "['team26', 18, 8670]"
+  },
+  {
+    "id": "AB-06:34",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team27', 18, 8670]",
+    "soll": "['team27', 18, 8670]"
+  },
+  {
+    "id": "AB-06:35",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team28', 18, 8670]",
+    "soll": "['team28', 18, 8670]"
+  },
+  {
+    "id": "AB-06:36",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team29', 14, 5060]",
+    "soll": "['team29', 14, 5060]"
+  },
+  {
+    "id": "AB-06:37",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team30', 18, 8670]",
+    "soll": "['team30', 18, 8670]"
+  },
+  {
+    "id": "AB-06:38",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team31', 18, 8670]",
+    "soll": "['team31', 18, 8670]"
+  },
+  {
+    "id": "AB-06:39",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team32', 18, 8670]",
+    "soll": "['team32', 18, 8670]"
+  },
+  {
+    "id": "AB-06:40",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team33', 14, 5060]",
+    "soll": "['team33', 14, 5060]"
+  },
+  {
+    "id": "AB-06:41",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team34', 18, 8670]",
+    "soll": "['team34', 18, 8670]"
+  },
+  {
+    "id": "AB-06:42",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team35', 18, 8670]",
+    "soll": "['team35', 18, 8670]"
+  },
+  {
+    "id": "AB-06:43",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team36', 18, 8670]",
+    "soll": "['team36', 18, 8670]"
+  },
+  {
+    "id": "AB-06:44",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team37', 14, 5060]",
+    "soll": "['team37', 14, 5060]"
+  },
+  {
+    "id": "AB-06:45",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team38', 18, 8670]",
+    "soll": "['team38', 18, 8670]"
+  },
+  {
+    "id": "AB-06:46",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team39', 18, 8670]",
+    "soll": "['team39', 18, 8670]"
+  },
+  {
+    "id": "AB-06:47",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team40', 18, 8670]",
+    "soll": "['team40', 18, 8670]"
+  },
+  {
+    "id": "AB-06:48",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team41', 14, 5060]",
+    "soll": "['team41', 14, 5060]"
+  },
+  {
+    "id": "AB-06:49",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team42', 18, 8670]",
+    "soll": "['team42', 18, 8670]"
+  },
+  {
+    "id": "AB-06:50",
+    "titel": "Rohdaten der Demokopie",
+    "status": "bestanden",
+    "ist": "['team43', 18, 8670]",
+    "soll": "['team43', 18, 8670]"
+  },
+  {
+    "id": "AB-06a",
+    "titel": "Demokonten mit Buchungen",
+    "status": "bestanden",
+    "ist": "1=144:30, 2=88:20, 3=144:30, 4=144:30, 5=144:30, 6=144:30, 7=144:30, 8=84:20, 9=144:30, 10=144:30, 11=144:30, 12=84:20, 13=144:30, 14=144:30, 15=144:30, 16=84:20, 17=144:30, 18=144:30, 19=144:30, 20=84:20, 21=144:30, 22=144:30, 23=144:30, 24=84:20, 25=144:30, 26=144:30, 27=144:30, 28=84:20, 29=144:30, 30=144:30, 31=144:30, 32=84:20, 33=144:30, 34=144:30, 35=144:30, 36=84:20, 37=144:30, 38=144:30, 39=144:30, 40=84:20, 41=144:30, 42=144:30, 43=144:30, 44=84:20, 45=144:30, 46=144:30, 47=144:30, 48=84:20, 49=144:30, 50=144:30",
+    "soll": "1=8670 (Status bzw. Minuten), 2=5300 (Status bzw. Minuten), 3=8670 (Status bzw. Minuten), 4=8670 (Status bzw. Minuten), 5=8670 (Status bzw. Minuten), 6=8670 (Status bzw. Minuten), 7=8670 (Status bzw. Minuten), 8=5060 (Status bzw. Minuten), 9=8670 (Status bzw. Minuten), 10=8670 (Status bzw. Minuten), 11=8670 (Status bzw. Minuten), 12=5060 (Status bzw. Minuten), 13=8670 (Status bzw. Minuten), 14=8670 (Status bzw. Minuten), 15=8670 (Status bzw. Minuten), 16=5060 (Status bzw. Minuten), 17=8670 (Status bzw. Minuten), 18=8670 (Status bzw. Minuten), 19=8670 (Status bzw. Minuten), 20=5060 (Status bzw. Minuten), 21=8670 (Status bzw. Minuten), 22=8670 (Status bzw. Minuten), 23=8670 (Status bzw. Minuten), 24=5060 (Status bzw. Minuten), 25=8670 (Status bzw. Minuten), 26=8670 (Status bzw. Minuten), 27=8670 (Status bzw. Minuten), 28=5060 (Status bzw. Minuten), 29=8670 (Status bzw. Minuten), 30=8670 (Status bzw. Minuten), 31=8670 (Status bzw. Minuten), 32=5060 (Status bzw. Minuten), 33=8670 (Status bzw. Minuten), 34=8670 (Status bzw. Minuten), 35=8670 (Status bzw. Minuten), 36=5060 (Status bzw. Minuten), 37=8670 (Status bzw. Minuten), 38=8670 (Status bzw. Minuten), 39=8670 (Status bzw. Minuten), 40=5060 (Status bzw. Minuten), 41=8670 (Status bzw. Minuten), 42=8670 (Status bzw. Minuten), 43=8670 (Status bzw. Minuten), 44=5060 (Status bzw. Minuten), 45=8670 (Status bzw. Minuten), 46=8670 (Status bzw. Minuten), 47=8670 (Status bzw. Minuten), 48=5060 (Status bzw. Minuten), 49=8670 (Status bzw. Minuten), 50=8670 (Status bzw. Minuten)"
+  },
+  {
+    "id": "AB-06b",
+    "titel": "Projektwerte aus Rohdaten",
+    "status": "bestanden",
+    "ist": "{3: 129670, 1: 130150, 2: 130600}",
+    "soll": "{1: 130150, 2: 130600, 3: 129670}"
+  },
+  {
+    "id": "AB-06c",
+    "titel": "Projektbericht der Demogruppe",
+    "status": "bestanden",
+    "ist": "1=2169:10, 2=2176:40, 3=2161:10",
+    "soll": "1=130150 (Status bzw. Minuten), 2=130600 (Status bzw. Minuten), 3=129670 (Status bzw. Minuten)"
+  },
+  {
+    "id": "AB-01",
+    "titel": "aylin: Ferien, gearbeitet, Total, Soll, Saldo, Gleitzeit",
+    "status": "bestanden",
+    "ist": "Ferien=16:00, gearbeitet=121:00, Total=137:00, Sollzeit=136:00, Monatssaldo=1:00, Gleitzeitsaldo=6:00",
+    "soll": "Ferien=960 (Status bzw. Minuten), gearbeitet=7260 (Status bzw. Minuten), Total=8220 (Status bzw. Minuten), Sollzeit=8160 (Status bzw. Minuten), Monatssaldo=60 (Status bzw. Minuten), Gleitzeitsaldo=360 (Status bzw. Minuten)"
+  },
+  {
+    "id": "AB-03",
+    "titel": "luca: Saldo vorher/mit Buchung/nach Löschen",
+    "status": "bestanden",
+    "ist": "vorher=0:00, mit=4:00, nachher=0:00",
+    "soll": "vorher=0 (Status bzw. Minuten), mit=240 (Status bzw. Minuten), nachher=0 (Status bzw. Minuten)"
+  },
+  {
+    "id": "AB-04",
+    "titel": "chiara: Sollzeit November",
+    "status": "bestanden",
+    "ist": "Sollzeit=136:00",
+    "soll": "Sollzeit=8160 (Status bzw. Minuten)"
+  },
+  {
+    "id": "AB-02a",
+    "titel": "Vorher: Monat",
+    "status": "bestanden",
+    "ist": "Arbeit=121:00, Total=137:00, Saldo=1:00, Gleitzeit=6:00",
+    "soll": "Arbeit=7260 (Status bzw. Minuten), Total=8220 (Status bzw. Minuten), Saldo=60 (Status bzw. Minuten), Gleitzeit=360 (Status bzw. Minuten)"
+  },
+  {
+    "id": "AB-02a",
+    "titel": "Vorher: Projektsummen",
+    "status": "bestanden",
+    "ist": "P-ALPHA=244:00, P-BETA=149:00",
+    "soll": "P-ALPHA=14640 (Status bzw. Minuten), P-BETA=8940 (Status bzw. Minuten)"
+  },
+  {
+    "id": "AB-02b",
+    "titel": "Nach Korrektur: Monat",
+    "status": "bestanden",
+    "ist": "Arbeit=119:00, Ferien=16:00, Total=135:00, Sollzeit=136:00",
+    "soll": "Arbeit=7140 (Status bzw. Minuten), Ferien=960 (Status bzw. Minuten), Total=8100 (Status bzw. Minuten), Sollzeit=8160 (Status bzw. Minuten)"
+  },
+  {
+    "id": "AB-02b",
+    "titel": "Nach Korrektur: Projektsumme, Monatssaldo, Gleitzeitsaldo",
+    "status": "bestanden",
+    "ist": "Korrektur gespeichert (204)=204, P-ALPHA (samira)=242:00, P-BETA (mara)=149:00, Monatssaldo=-1:00, Gleitzeitsaldo=4:00",
+    "soll": "Korrektur gespeichert (204)=204 (Status bzw. Minuten), P-ALPHA (samira)=14520 (Status bzw. Minuten), P-BETA (mara)=8940 (Status bzw. Minuten), Monatssaldo=-60 (Status bzw. Minuten), Gleitzeitsaldo=240 (Status bzw. Minuten)"
+  },
+  {
+    "id": "AB-07b",
+    "titel": "Sperre und Datenerhalt",
+    "status": "bestanden",
+    "ist": "[400, '{\"error\":\"Der Zeitraum enthält einen abgeschlossenen Monat.\"}']",
+    "soll": "Monat gesperrt, Journal unverändert"
+  },
+  {
+    "id": "AB-07",
+    "titel": "Nach Abschluss: Korrektur abgewiesen, Werte unverändert",
+    "status": "bestanden",
+    "ist": "Korrektur abgewiesen (400)=400, P-ALPHA=242:00, Monatssaldo=-1:00, Gleitzeitsaldo=4:00",
+    "soll": "Korrektur abgewiesen (400)=400 (Status bzw. Minuten), P-ALPHA=14520 (Status bzw. Minuten), Monatssaldo=-60 (Status bzw. Minuten), Gleitzeitsaldo=240 (Status bzw. Minuten)"
+  },
+  {
+    "id": "FE-01:Ende vor Beginn",
+    "titel": "Fehleingabe abgewiesen, Bestand unverändert",
+    "status": "bestanden",
+    "ist": "400 | 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 → 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 | Meldung: {\"error\":\"Das Ende muss am selben Tag nach dem Beginn liegen.\"}",
+    "soll": "400, Meldung nennt Feld, Ursache, Korrektur, Bestand unverändert"
+  },
+  {
+    "id": "FE-01:Pflichtfeld Beginn fehlt",
+    "titel": "Fehleingabe abgewiesen, Bestand unverändert",
+    "status": "bestanden",
+    "ist": "400 | 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 → 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 | Meldung: {\"error\":\"Zeit bitte als HH:mm eingeben.\"}",
+    "soll": "400, Meldung nennt Feld, Ursache, Korrektur, Bestand unverändert"
+  },
+  {
+    "id": "FE-01:Dauer 0",
+    "titel": "Fehleingabe abgewiesen, Bestand unverändert",
+    "status": "bestanden",
+    "ist": "400 | 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 → 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 | Meldung: {\"error\":\"Das Ende muss am selben Tag nach dem Beginn liegen.\"}",
+    "soll": "400, Meldung nennt Feld, Ursache, Korrektur, Bestand unverändert"
+  },
+  {
+    "id": "FE-01:Dauer -1",
+    "titel": "Fehleingabe abgewiesen, Bestand unverändert",
+    "status": "bestanden",
+    "ist": "400 | 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 → 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 | Meldung: {\"error\":\"Das Ende muss am selben Tag nach dem Beginn liegen.\"}",
+    "soll": "400, Meldung nennt Feld, Ursache, Korrektur, Bestand unverändert"
+  },
+  {
+    "id": "FE-01:24:01",
+    "titel": "Fehleingabe abgewiesen, Bestand unverändert",
+    "status": "bestanden",
+    "ist": "400 | 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 → 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 | Meldung: {\"error\":\"Zeit bitte als HH:mm eingeben.\"}",
+    "soll": "400, Meldung nennt Feld, Ursache, Korrektur, Bestand unverändert"
+  },
+  {
+    "id": "FE-01:Text abc",
+    "titel": "Fehleingabe abgewiesen, Bestand unverändert",
+    "status": "bestanden",
+    "ist": "400 | 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 → 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 | Meldung: {\"error\":\"Zeit bitte als HH:mm eingeben.\"}",
+    "soll": "400, Meldung nennt Feld, Ursache, Korrektur, Bestand unverändert"
+  },
+  {
+    "id": "FE-01:leeres Projekt",
+    "titel": "Fehleingabe abgewiesen, Bestand unverändert",
+    "status": "bestanden",
+    "ist": "400 | 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 → 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 | Meldung: {\"error\":\"Projekt unbekannt.\"}",
+    "soll": "400, Meldung nennt Feld, Ursache, Korrektur, Bestand unverändert"
+  },
+  {
+    "id": "FE-01:31.11.",
+    "titel": "Fehleingabe abgewiesen, Bestand unverändert",
+    "status": "bestanden",
+    "ist": "400 | 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 → 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 | Meldung: {\"error\":\"Bitte ein gültiges Datum zwischen 2000 und 2099 wählen.\"}",
+    "soll": "400, Meldung nennt Feld, Ursache, Korrektur, Bestand unverändert"
+  },
+  {
+    "id": "FE-01:22:00-02:00 als eine Buchung",
+    "titel": "Fehleingabe abgewiesen, Bestand unverändert",
+    "status": "bestanden",
+    "ist": "400 | 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 → 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 | Meldung: {\"error\":\"Das Ende muss am selben Tag nach dem Beginn liegen.\"}",
+    "soll": "400, Meldung nennt Feld, Ursache, Korrektur, Bestand unverändert"
+  },
+  {
+    "id": "FE-01:Zukunft",
+    "titel": "Fehleingabe abgewiesen, Bestand unverändert",
+    "status": "bestanden",
+    "ist": "400 | 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 → 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 | Meldung: {\"error\":\"Arbeitstag liegt ausserhalb des zulässigen Zeitraums.\"}",
+    "soll": "400, Meldung nennt Feld, Ursache, Korrektur, Bestand unverändert"
+  },
+  {
+    "id": "FE-01:ungültige Pause",
+    "titel": "Fehleingabe abgewiesen, Bestand unverändert",
+    "status": "bestanden",
+    "ist": "400 | 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 → 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 | Meldung: {\"error\":\"Die Pause muss kürzer als die erfasste Zeit sein.\"}",
+    "soll": "400, Meldung nennt Feld, Ursache, Korrektur, Bestand unverändert"
+  },
+  {
+    "id": "FE-01:Pause länger als Buchung",
+    "titel": "Fehleingabe abgewiesen, Bestand unverändert",
+    "status": "bestanden",
+    "ist": "400 | 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 → 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 | Meldung: {\"error\":\"Die Pause muss kürzer als die erfasste Zeit sein.\"}",
+    "soll": "400, Meldung nennt Feld, Ursache, Korrektur, Bestand unverändert"
+  },
+  {
+    "id": "FE-01:Kommentar Maximallänge+1",
+    "titel": "Fehleingabe abgewiesen, Bestand unverändert",
+    "status": "bestanden",
+    "ist": "400 | 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 → 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 | Meldung: {\"error\":\"Text muss zwischen 0 und 300 Zeichen lang sein.\"}",
+    "soll": "400, Meldung nennt Feld, Ursache, Korrektur, Bestand unverändert"
+  },
+  {
+    "id": "FE-01:überlappende Buchung",
+    "titel": "Fehleingabe abgewiesen, Bestand unverändert",
+    "status": "bestanden",
+    "ist": "400 | 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 → 668ff71b06426ef14694cf6f946cb683bf542df5c792290997b6e103d16d7be2 | Meldung: {\"error\":\"Dieser Zeitraum überschneidet sich mit einer Buchung.\"}",
+    "soll": "400, Meldung nennt Feld, Ursache, Korrektur, Bestand unverändert"
+  },
+  {
+    "id": "FE-03:1",
+    "titel": "Dauer und Kommentarlänge am Grenzwert",
+    "status": "bestanden",
+    "ist": "[204, [{'id': 1965, 'day': '2026-12-10', 'fromMin': 0, 'toMin': 1, 'pause': 0, 'projectId': 6, 'project': 'P-GAMMA', 'note': 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'}]]",
+    "soll": "1 Minuten, 300 Zeichen"
+  },
+  {
+    "id": "FE-03:1440",
+    "titel": "Dauer und Kommentarlänge am Grenzwert",
+    "status": "bestanden",
+    "ist": "[204, [{'id': 1966, 'day': '2026-12-11', 'fromMin': 0, 'toMin': 1440, 'pause': 0, 'projectId': 6, 'project': 'P-GAMMA', 'note': 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'}]]",
+    "soll": "1440 Minuten, 300 Zeichen"
+  },
+  {
+    "id": "FE-03:Müller-Žić",
+    "titel": "Sonderzeichen unverändert gespeichert",
+    "status": "bestanden",
+    "ist": "204",
+    "soll": "204, Text identisch"
+  },
+  {
+    "id": "FE-03:<script>aler",
+    "titel": "Sonderzeichen unverändert gespeichert",
+    "status": "bestanden",
+    "ist": "204",
+    "soll": "204, Text identisch"
+  },
+  {
+    "id": "FE-03:' OR '1'='1",
+    "titel": "Sonderzeichen unverändert gespeichert",
+    "status": "bestanden",
+    "ist": "204",
+    "soll": "204, Text identisch"
+  },
+  {
+    "id": "FE-02",
+    "titel": "Ungültige Änderung, neu angemeldet, Stand identisch",
+    "status": "bestanden",
+    "ist": "400, gleich=True",
+    "soll": "400, Stand identisch"
+  }
+]
