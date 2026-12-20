@@ -1,92 +1,99 @@
-// Tempus 1.1.0 – Lastskript (k6). Konzept Abschnitt 4, LA-01 bis LA-03.
-// Nur gegen die LOKALE Instanz. Vor und nach jedem Lauf Datenbank zurücksetzen.
-// Start (Beispiel): k6 run -e BASIS=http://127.0.0.1:5184 -e PW=... -e LAUF=LA-01 lastskript.js
-// Die Konten-Liste kommt aus konten.json (Logins aus Anhang A nach F13-Entscheid).
+// k6 auf der lokalen Testkopie. Pro Lauf eine frisch befüllte Datenbank.
 import http from 'k6/http';
-import { check, sleep } from 'k6';
-import { SharedArray } from 'k6/data';
-import { Counter } from 'k6/metrics';
+import exec from 'k6/execution';
+import { sleep } from 'k6';
+import { Counter, Trend } from 'k6/metrics';
 
-const bestaetigt = new Counter('bestaetigt'); // bestätigte Speicherungen (HTTP 204) für abgleich_last.py
-
-const BASIS = __ENV.BASIS || 'http://127.0.0.1:5184';
-const PW = __ENV.PW;
-const LAUF = __ENV.LAUF || 'LA-01';
-const PROJEKT_LAST = Number(__ENV.PROJEKT_LAST || 0); // id von P-LAST aus Referenzexport
-// LA-01/LA-03: die 20 Konten mit la01=true. LA-02: alle 50 Konten.
-const KONTEN = new SharedArray('konten', () =>
-  JSON.parse(open('./konten.json')).filter((k) => (__ENV.LAUF || 'LA-01') === 'LA-02' || k.la01));
-
-const laeufe = {
-  'LA-01': { stages: [{ duration: '2m', target: 20 }, { duration: '15m', target: 20 }], vus: 20, p95Laden: 2000, p95Abr: 5000 },
-  'LA-02': { stages: [{ duration: '1m', target: 50 }, { duration: '5m', target: 50 }], vus: 50, p95Laden: 4000, p95Abr: 10000 },
-  'LA-03': { stages: [{ duration: '2m', target: 20 }, { duration: '60m', target: 20 }], vus: 20, p95Laden: 2000, p95Abr: 5000 },
-};
-const lauf = laeufe[LAUF];
-
-export const options = {
-  stages: lauf.stages,
-  thresholds: {
-    // Grenzwerte als Abbruchbedingung (Konzept Abschnitt 4)
-    'http_req_duration{tag:laden}': [{ threshold: `p(95)<${lauf.p95Laden}`, abortOnFail: true, delayAbortEval: '1m' }],
-    'http_req_duration{tag:speichern}': [{ threshold: `p(95)<${lauf.p95Laden}`, abortOnFail: true, delayAbortEval: '1m' }],
-    'http_req_duration{tag:abrechnung}': [{ threshold: `p(95)<${lauf.p95Abr}`, abortOnFail: true, delayAbortEval: '1m' }],
-    // Serverfehler (5xx): LA-01/LA-03 0, LA-02 höchstens 1 %
-    'checks{tag:kein5xx}': [{ threshold: LAUF === 'LA-02' ? 'rate>0.99' : 'rate==1', abortOnFail: true }],
-  },
-  // Anfrage über 30 s gilt als Abbruch (Konzept Abschnitt 4)
-  httpDebug: 'none',
-};
-
-function anmelden(login) {
-  const r = http.post(`${BASIS}/api/login`, JSON.stringify({ login, password: PW }),
-    { headers: { 'Content-Type': 'application/json' }, timeout: '30s' });
-  return r.status === 204;
+const basis = 'http://127.0.0.1:5184';
+const lauf = __ENV.LAUF;
+const spitze = lauf === 'LA-02';
+const dauer = lauf === 'LA-03';
+const minuten = spitze ? 5 : dauer ? 60 : 15;
+const anlauf = spitze ? 1 : 2;
+const anzahl = spitze ? 50 : 20;
+const ids = JSON.parse(open('./ids_generiert.json')).alle_ids;
+const konten = JSON.parse(open('./konten.json')).filter(k => spitze || k.la01);
+if (!['LA-01', 'LA-02', 'LA-03'].includes(lauf) || !__ENV.PW || konten.length !== anzahl ||
+    new Set(konten.map(k => k.login)).size !== anzahl || !ids['P-LAST']) {
+  throw new Error('Lastprofil, Konten, Projekt oder Passwort fehlen');
 }
-
-function kopf() {
-  return { headers: { 'Content-Type': 'application/json', 'X-Tempus': '1', Origin: BASIS }, timeout: '30s', tags: {} };
-}
-
-export default function () {
-  const konto = KONTEN[(__VU - 1) % KONTEN.length];
-  if (!anmelden(konto.login)) { sleep(1); return; }
-  const monat = '2026-11';
-
-  let r = http.get(`${BASIS}/api/state?month=${monat}`, { tags: { tag: 'laden' }, timeout: '30s' });
-  check(r, { kein5xx: (x) => x.status < 500 }, { tag: 'kein5xx' });
-  sleep(10 + Math.random() * 20);
-
-  // Buchung auf Testprojekt, Tag streut über Monat, Zeiten variieren je VU/Iteration
-  const tag = `2026-11-${String(((__VU + __ITER) % 20) + 1).padStart(2, '0')}`;
-  const von = `${String(8 + (__ITER % 4)).padStart(2, '0')}:00`;
-  r = http.post(`${BASIS}/api/entries`, JSON.stringify({ day: tag, from: von, to: '12:00', pause: 0, projectId: PROJEKT_LAST, note: 'LAST' }),
-    Object.assign(kopf(), { tags: { tag: 'speichern' } }));
-  check(r, { kein5xx: (x) => x.status < 500 }, { tag: 'kein5xx' });
-  if (r.status === 204) bestaetigt.add(1);
-  sleep(10 + Math.random() * 20);
-
-  r = http.get(`${BASIS}/api/state?month=${monat}`, { tags: { tag: 'laden' }, timeout: '30s' });
-  check(r, { kein5xx: (x) => x.status < 500 }, { tag: 'kein5xx' });
-
-  // Projektleitung und HR zusätzlich Abrechnung abrufen
-  if (konto.rolle === 'Projektleitung' || konto.rolle === 'HR') {
-    r = http.get(`${BASIS}/api/project-report?month=${monat}`, { tags: { tag: 'abrechnung' }, timeout: '30s' });
-    check(r, { kein5xx: (x) => x.status < 500 }, { tag: 'kein5xx' });
+const gespeichert = new Counter('bestaetigt');
+const korrigiert = new Counter('korrigiert');
+const abbrueche = new Counter('abbrueche');
+const fehler = new Counter('fehler');
+const loginfehler = new Counter('loginfehler');
+const aktionen = ['laden', 'speichern', 'abrechnung', 'projekt'];
+const zeiten = {};
+const thresholds = {
+  http_req_failed: [spitze ? 'rate<=0.01' : 'rate==0'],
+  bestaetigt: ['count>0'], korrigiert: ['count>0'], loginfehler: ['count==0'],
+  abbrueche: ['count==0'], fehler: ['count==0'],
+};
+for (const a of aktionen) {
+  zeiten[a] = new Trend(a, true);
+  thresholds[a] = ['p(95)<=' + ((a === 'abrechnung' || a === 'projekt') ? 5000 : 2000) * (spitze ? 2 : 1)];
+  if (dauer) {
+    zeiten[a + '_start'] = new Trend(a + '_start', true);
+    zeiten[a + '_ende'] = new Trend(a + '_ende', true);
   }
-  sleep(10 + Math.random() * 20);
-  http.post(`${BASIS}/api/logout`, null, kopf());
 }
-
-// Hinweis: Buchungen auf dasselbe Tagesfenster können sich überschneiden (400 «überschneidet sich»).
-// Das ist eine fachliche Abweisung, keine Serverstörung. Der Abgleich
-// «bestätigte Speicherungen = gespeicherte Datensätze» (0 verlorene/doppelte Buchungen)
-// erfolgt NACH dem Lauf mit dem Referenzexport, nicht in diesem Skript.
-
+export const options = {
+  scenarios: { gruppe: { executor: 'ramping-vus', startVUs: 0,
+    stages: [{duration: anlauf + 'm', target: anzahl}, {duration: minuten + 'm', target: anzahl}],
+    gracefulStop: '3m' } },
+  thresholds, summaryTrendStats: ['count', 'p(95)', 'max'],
+};
+function request(method, path, body, aktion) {
+  const r = http.request(method, basis + '/api/' + path, body ? JSON.stringify(body) : null, {
+    headers: {'X-Tempus':'1', Origin:basis, 'Content-Type':'application/json'},
+    timeout:'30s', redirects:0, tags:{name:aktion},
+  });
+  const ok = r.status === (method === 'GET' ? 200 : 204);
+  abbrueche.add(r.status === 0 || r.timings.duration > 30000 ? 1 : 0);
+  if (aktion === 'login') loginfehler.add(ok ? 0 : 1);
+  if (!ok) console.error(JSON.stringify({aktion, status:r.status, vu:__VU, iteration:__ITER}));
+  const minute = (Date.now() - exec.scenario.startTime) / 60000 - anlauf;
+  if (ok && zeiten[aktion] && minute >= 0 && minute < minuten) {
+    zeiten[aktion].add(r.timings.duration);
+    if (dauer && minute < 5) zeiten[aktion + '_start'].add(r.timings.duration);
+    if (dauer && minute >= 55) zeiten[aktion + '_ende'].add(r.timings.duration);
+  }
+  return ok ? r : null;
+}
+const pause = () => sleep(10 + Math.random() * 20);
+const zeit = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+export default function () {
+  const k = konten[__VU - 1];
+  fehler.add(0);
+  if (!request('POST', 'login', {login:k.login, password:__ENV.PW}, 'login')) { sleep(10); return; }
+  try {
+    const state = 'state?month=2026-11';
+    if (!request('GET', state, null, 'laden')) return;
+    pause();
+    const start = 480 + 3 * __ITER;
+    if (start + 2 > 1440) { fehler.add(1); return; }
+    const buchung = {day:'2026-11-28', from:zeit(start), to:zeit(start+2), pause:0,
+      projectId:ids['P-LAST'], note:lauf + '-' + k.login + '-' + __ITER};
+    if (!request('POST', 'entries', buchung, 'speichern')) return;
+    gespeichert.add(1);
+    pause();
+    const journal = request('GET', state, null, 'laden');
+    if (!journal) return;
+    const rows = journal.json('entries').filter(e => e.note === buchung.note);
+    if (rows.length !== 1) { fehler.add(1); return; }
+    buchung.to = zeit(start+1);
+    if (request('PUT', 'entries/' + rows[0].id, buchung, 'speichern')) korrigiert.add(1);
+    pause();
+    if (k.rolle === 'HR') request('GET', 'hr/hours?month=2026-11', null, 'abrechnung');
+    if (k.rolle === 'Projektleitung') request('GET', 'project-report?month=2026-11', null, 'projekt');
+  } catch (e) {
+    fehler.add(1);
+    console.error(String(e));
+  } finally {
+    request('POST', 'logout', null, 'logout');
+  }
+}
 export function handleSummary(data) {
-  // Rohdaten als Nachweis. Danach: python abgleich_last.py ergebnisse_<LAUF>.json <LAUF>
-  return {
-    [`ergebnisse_${LAUF}.json`]: JSON.stringify(data, null, 1),
-    stdout: `Zusammenfassung gespeichert: ergebnisse_${LAUF}.json\n`,
-  };
+  return {['ergebnisse_' + lauf + '.json']:JSON.stringify({lauf, anzahl, minuten, anlauf, data}, null, 2),
+    stdout:'Messung beendet. Datenabgleich und Sollvergleich erforderlich.\n'};
 }

@@ -1,11 +1,11 @@
 ﻿namespace Tempus.Test;
 
 [TestClass]
-public sealed class Test1
+public sealed class WochenplanTests
 {
     [TestMethod]
-    public void TestMethod1()
+    public void Vollzeit_EntsprichtFuenfAchtstundentagen()
     {
-         
+        Assert.AreEqual(5 * 8 * 60, Tempus.Core.Arbeitszeit.VollzeitWoche);
     }
 }

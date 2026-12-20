@@ -7,8 +7,9 @@ AB-02 und AB-07 verändern die Daten -> danach Datenbank zurücksetzen (Konzept 
 Feldzuordnung (aus dem Code: Summe(Carry, Actual, Target, Credit, Planned, Delta, Balance)):
   gearbeitet = actual, Ferien = credit, Monatstotal = actual+credit, Sollzeit = target,
   Monatssaldo = delta, Gleitzeitsaldo = balance. Alle Werte in Minuten, Soll = nachgerechnet (Konzept Abschnitt 5).
-AB-05 (Mitternacht, Zeitumstellung) ist manuell, AB-06 hängt an F13 (Demodaten haben andere Konten).
+AB-05 (Mitternacht, Zeitumstellung) ist manuell, AB-06 nutzt die ursprünglichen Demokonten.
 """
+import csv
 import json
 import pathlib
 import sys
@@ -45,9 +46,51 @@ def projektminuten(sitzung, name):
 def vergleiche(fall, titel, ist, soll):
     """ist/soll: dict Name -> Minuten. Abweichung muss 0 Minuten sein (Kriterium E2)."""
     diffs = {k: (ist.get(k), v) for k, v in soll.items() if ist.get(k) != v}
-    text = ", ".join(f"{k}={hm(ist[k]) if ist.get(k) is not None else 'fehlt'}" for k in soll)
+    def format_wert(k):
+        if ist.get(k) is None:
+            return "fehlt"
+        return str(ist[k]) if str(k).startswith("Korrektur") else hm(ist[k])
+    text = ", ".join(f"{k}={format_wert(k)}" for k in soll)
     pruefe(fall, titel, not diffs, text + ("" if not diffs else f" | ABWEICHUNG (ist,soll in Min): {diffs}"),
-           ", ".join(f"{k}={hm(v)}" for k, v in soll.items()))
+           ", ".join(f"{k}={v} (Status bzw. Minuten)" for k, v in soll.items()))
+
+
+def stichprobe(hr, admin, demo_ids):
+    """Rohbuchungen der Demogruppe unabhängig von den Berichtssummen addieren."""
+    from collections import Counter
+    projekte, personen = Counter(), {}
+    with (T.HIER.parent / "Nachweise" / "Demo_November.csv").open(encoding="utf-8-sig") as f:
+        referenz = {int(p["ID"]): p for p in csv.DictReader(f, delimiter=";")}
+    if set(demo_ids) != set(referenz):
+        raise ValueError("AB-06 Demokonten passen nicht zur Referenz")
+    for pid in sorted(demo_ids):
+        st, text = hr.anfrage("GET", f"/api/state?month={MON}&person={pid}")
+        if st != 200:
+            raise RuntimeError(f"AB-06 Journal {pid}: HTTP {st}")
+        state = json.loads(text)
+        minuten = 0
+        for e in state["entries"]:
+            netto = e["toMin"] - e["fromMin"] - e["pause"]
+            minuten += netto
+            projekte[e["projectId"]] += netto
+        ref = referenz[pid]
+        erwartet = [ref["Login"], int(ref["Buchungen"]), int(ref["Minuten"])]
+        ist = [state["person"]["login"], len(state["entries"]), minuten]
+        pruefe(f"AB-06:{pid}", "Rohdaten der Demokopie", ist == erwartet, ist, str(erwartet))
+        personen[pid] = int(ref["Minuten"])
+    if len(personen) < 7:
+        blockiert("AB-06", "Stichprobe", "Weniger als sieben Demokonten mit Novemberbuchungen")
+        return
+    st, text = hr.anfrage("GET", f"/api/hr/hours?month={MON}")
+    st2, bericht = admin.anfrage("GET", f"/api/project-report?month={MON}")
+    if st != 200 or st2 != 200:
+        raise RuntimeError("AB-06 Monatsbericht nicht lesbar")
+    personen_ist = {p["id"]: p["sum"]["actual"] for p in json.loads(text)}
+    projekte_ist = {p["id"]: p["minuten"] for p in json.loads(bericht)["projekte"]}
+    vergleiche("AB-06a", "Demokonten mit Buchungen", personen_ist, personen)
+    erwartet = {1: 130150, 2: 130600, 3: 129670}
+    pruefe("AB-06b", "Projektwerte aus Rohdaten", dict(projekte) == erwartet, dict(projekte), str(erwartet))
+    vergleiche("AB-06c", "Projektbericht der Demogruppe", projekte_ist, erwartet)
 
 
 def test_abrechnung():
@@ -64,6 +107,11 @@ def test_abrechnung():
         if not s.anmelden():
             sys.exit(f"Anmeldung {s.login} fehlgeschlagen")
     ay, lu, ch = G["aylin.yilmaz"], G["luca.meier"], G["chiara.bernasconi"]
+
+    admin = Sitzung(K["admin"])
+    if not admin.anmelden():
+        raise RuntimeError("AB-06 Administration nicht angemeldet")
+    stichprobe(elena, admin, json.loads(gen.read_text(encoding="utf-8"))["demo_ids"])
 
     # AB-01 Monatsabrechnung aylin mit Ferien (Teilzeit 80 %, Gleitzeit-Anfangssaldo +5:00)
     s = summe(elena, ay)
@@ -98,6 +146,13 @@ def test_abrechnung():
         vergleiche("AB-04", "chiara: Sollzeit November", {"Sollzeit": s["target"]}, {"Sollzeit": 8160})
 
     # AB-02 Korrektur 19.11. P-ALPHA 6:00 -> 4:00, Projektsumme und Salden danach
+    vor = summe(elena, ay)
+    if vor is None:
+        blockiert("AB-02", "Ausgangszustand", "Monatswerte fehlen")
+        return
+    vergleiche("AB-02a", "Vorher: Monat", {"Arbeit": vor["actual"], "Total": vor["actual"] + vor["credit"],
+               "Saldo": vor["delta"], "Gleitzeit": vor["balance"]},
+               {"Arbeit": 7260, "Total": 8220, "Saldo": 60, "Gleitzeit": 360})
     alpha, beta = projektminuten(samira, "P-ALPHA"), projektminuten(mara, "P-BETA")
     vergleiche("AB-02a", "Vorher: Projektsummen", {"P-ALPHA": alpha, "P-BETA": beta}, {"P-ALPHA": 14640, "P-BETA": 8940})
     _, text = aylin.anfrage("GET", f"/api/state?month={MON}")
@@ -109,6 +164,12 @@ def test_abrechnung():
     st, _ = aylin.anfrage("PUT", f"/api/entries/{eintrag['id']}", {"day": "2026-11-19", "from": "08:00", "to": "12:00",
                                                                    "pause": 0, "projectId": G["P-ALPHA"], "note": "Korrektur"})
     s = summe(elena, ay)
+    if s is None:
+        blockiert("AB-02b", "Nach Korrektur", "Monatswerte fehlen")
+        return
+    vergleiche("AB-02b", "Nach Korrektur: Monat", {"Arbeit": s["actual"], "Ferien": s["credit"],
+               "Total": s["actual"] + s["credit"], "Sollzeit": s["target"]},
+               {"Arbeit": 7140, "Ferien": 960, "Total": 8100, "Sollzeit": 8160})
     nach = {"Korrektur gespeichert (204)": 204 if st == 204 else st,
             "P-ALPHA (samira)": projektminuten(samira, "P-ALPHA"), "P-BETA (mara)": projektminuten(mara, "P-BETA"),
             "Monatssaldo": s["delta"] if s else None, "Gleitzeitsaldo": s["balance"] if s else None}
@@ -121,15 +182,17 @@ def test_abrechnung():
     if st != 204:
         blockiert("AB-07", "Monatsabschluss", f"Abschluss durch HR nicht möglich: {st} {text[:120]}")
         return
+    vorher = T.fingerabdruck(elena, ay)
     st2, text2 = aylin.anfrage("PUT", f"/api/entries/{eintrag['id']}", {"day": "2026-11-19", "from": "08:00", "to": "10:00",
                                                                         "pause": 0, "projectId": G["P-ALPHA"], "note": "Korrektur2"})
     s = summe(elena, ay)
+    pruefe("AB-07b", "Sperre und Datenerhalt", st2 == 400 and "abgeschlossenen Monat" in text2
+           and vorher == T.fingerabdruck(elena, ay), [st2, text2], "Monat gesperrt, Journal unverändert")
     ist = {"Korrektur abgewiesen (400)": st2, "P-ALPHA": projektminuten(samira, "P-ALPHA"),
            "Monatssaldo": s["delta"] if s else None, "Gleitzeitsaldo": s["balance"] if s else None}
     vergleiche("AB-07", "Nach Abschluss: Korrektur abgewiesen, Werte unverändert", ist,
                {"Korrektur abgewiesen (400)": 400, "P-ALPHA": 14520, "Monatssaldo": -60, "Gleitzeitsaldo": 240})
-    blockiert("AB-05", "Mitternacht/Zeitumstellung", "manueller Fall, siehe Konzept AB-05")
-    blockiert("AB-06", "Stichprobe aus Demodatenbank", "hängt von F13: Konten der Demodatenbank haben andere Logins; manuell nachrechnen")
+
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 """
 Tempus 1.1.0 – Rollentests RR-01 bis RR-08 (erlaubte und unzulässige Zugriffe), Risiko R3.
 Setzt voraus: befuellung.py ist gelaufen. Ergänzt api_test.py (dort: RR-04/05/06 Kern).
-Jeder Negativfall prüft: Abweisung (400/401/403/404) UND unveränderter Bestand (Hash vor/nach).
+Fremde Buchungen erwarten 400 mit konkreter Ursache, Rollenverbote 403.
 Verdachtsfälle V-01 (Administration bewilligt eigenen Antrag) und V-02 (HR ändert Pensum) werden hier gemessen.
 """
 import json
@@ -25,15 +25,17 @@ def projekte(sitzung):
     st, text = liste(sitzung, f"/api/project-report?month={NOV}")
     if st != 200:
         return st, {}
-    return st, {d["name"]: d.get("minuten") for d in alle_dicts(json_oder_text(text)) if "name" in d and "minuten" in d}
+    return st, {d["name"]: d.get("minuten") for d in json.loads(text)["projekte"]}
 
 
 def abgewiesen(fall, titel, sitzung, methode, pfad, body, pruefhash):
     vor = pruefhash()
     st, text = sitzung.anfrage(methode, pfad, body)
     nach = pruefhash()
-    pruefe(fall, titel, st in ABWEISUNG and vor == nach, f"{st} {text[:80]} | Bestand gleich={vor == nach}",
-           "400/401/403/404, keine Daten, Bestand unverändert")
+    buchung = pfad.startswith("/api/entries/")
+    verweigert = (st == 400 and "Buchung nicht gefunden" in text) if buchung else st == 403
+    pruefe(fall, titel, verweigert and vor == nach, f"{st} {text[:100]} | {vor} → {nach}",
+           "Buchung nicht gefunden (400)" if buchung else "403, Bestand unverändert")
     return st
 
 
@@ -50,13 +52,37 @@ def test_rollen_erlaubt():
                "rafael.costa", "jonas.baumann", "elena.rossi", "martina.mueller", "martina.mueller2", "andrea.schmid"):
         S[lg] = Sitzung(lg)
         if not S[lg].anmelden():
-            blockiert(f"Anmeldung {lg}", "Login", "fehlgeschlagen"); S.pop(lg)
+            raise RuntimeError(f"Rollenanmeldung fehlgeschlagen für {lg}")
 
     # RR-01 eigene Zeiten lesen (Ändern: siehe ZE-02)
     for lg in ("nora.keller", "aylin.yilmaz", "luca.meier", "chiara.bernasconi", "dario.huber"):
         if lg in S:
-            st, _ = liste(S[lg], f"/api/state?month={NOV}")
-            pruefe(f"RR-01:{lg}", "eigene Zeiten lesen", st == 200, st, "200 (Ändern: ZE-02)")
+            st, text = liste(S[lg], f"/api/state?month={NOV}")
+            state = json.loads(text) if st == 200 else {}
+            pruefe(f"RR-01:{lg}", "eigene Zeiten lesen", st == 200 and state["person"]["id"] == G[lg] and isinstance(state["entries"], list), [st, state.get("person")], "200 und eigene ID")
+
+            if st != 200:
+                blockiert(f"RR-01:ändern:{lg}", "Eigene Zeit ändern", "Journal nicht lesbar")
+                continue
+            body = {"day": "2026-11-29", "from": "08:00", "to": "09:00",
+                    "pause": 0, "projectId": G["P-GAMMA"], "note": "RR-01"}
+            def eigene_zeit():
+                code, text = S[lg].anfrage("GET", f"/api/state?month={NOV}")
+                if code != 200:
+                    raise RuntimeError(f"Journal {lg} nicht lesbar")
+                return [e for e in json.loads(text)["entries"] if e["note"] == "RR-01"]
+            code, _ = S[lg].anfrage("POST", "/api/entries", body)
+            rows = eigene_zeit()
+            if code != 204 or len(rows) != 1:
+                raise RuntimeError(f"RR-01 {lg}: Testbuchung fehlt oder doppelt")
+            path = f"/api/entries/{rows[0]['id']}"
+            code, _ = S[lg].anfrage("PUT", path, dict(body, to="09:30"))
+            changed = eigene_zeit()
+            ok = code == 204 and len(changed) == 1 and changed[0]["toMin"] == 570
+            pruefe(f"RR-01:ändern:{lg}", "Eigene Buchung ändern", ok, changed, "Ende 09:30")
+            code, _ = S[lg].anfrage("DELETE", path)
+            if code != 204 or eigene_zeit():
+                raise RuntimeError("RR-01 Ausgangszustand nicht wiederhergestellt")
 
     # RR-02 Projektleitungen: eigenes Projekt vollständig, fremde Projekte nicht in der Antwort
     for lg, eigen, fremd, soll in (("samira.frei", "P-ALPHA", ("P-BETA", "P-GAMMA"), 14640),
@@ -64,7 +90,7 @@ def test_rollen_erlaubt():
                                     ("rafael.costa", "P-GAMMA", ("P-ALPHA", "P-BETA"), 0)):
         if lg in S:
             st, p = projekte(S[lg])
-            ok = st == 200 and p.get(eigen) == soll and not any(f in p for f in fremd)
+            ok = st == 200 and p == {eigen: soll}
             pruefe(f"RR-02/04:{lg}", f"liest {eigen}, nicht {'/'.join(fremd)}", ok, f"{st} {p}", f"{eigen}={soll} Min, keine fremden Projekte")
 
     # RR-03 Entwicklungsleitung und HR: Gesamtsicht
@@ -78,6 +104,16 @@ def test_rollen_erlaubt():
             st2, _ = liste(S[lg], f"/api/hr/slip/{G['aylin.yilmaz']}?month={NOV}")
             pruefe(f"RR-03:{lg}", "Journale/Stunden aller und Lohnblatt lesen", st == 200 and n >= 50 and st2 == 200, f"hours {st} ({n} Personen), slip {st2}", "200, ≥ 50 Personen")
 
+    for lg in ("elena.rossi", "martina.mueller", "andrea.schmid"):
+        st, text = liste(S[lg], f"/api/state?month={NOV}&person={G['aylin.yilmaz']}")
+        state = json.loads(text) if st == 200 else {}
+        urlaub = any(x["von"] == "2026-11-10" and x["status"] == "Bewilligt" for x in state.get("absences", []))
+        code, _ = liste(S[lg], f"/api/hr/slip/{G['aylin.yilmaz']}?month={NOV}")
+        ok = st == code == 200 and urlaub and state["summary"]["actual"] == 7260
+        pruefe("RR-07:journal" if lg == "andrea.schmid" else "RR-03:" + lg,
+               "Aylins Journal, Ferien und Lohnblattzugriff", ok, [st, code, urlaub, state.get("summary")],
+               "200, 200, bewilligte Ferien und 121 Arbeitsstunden")
+
     # RR-04 Mitarbeit darf keine Auswertungen: HR-Bericht, Lohnblatt, Projektbericht
     if "nora.keller" in S:
         n = S["nora.keller"]
@@ -87,7 +123,7 @@ def test_rollen_erlaubt():
         abgewiesen("RR-04:report", "nora liest Projektbericht", n, "GET", f"/api/project-report?month={NOV}", None, h)
         # RR-05 Löschen und Rollenwechsel
         _, text = S["aylin.yilmaz"].anfrage("GET", f"/api/state?month={NOV}")
-        fremd = next((d["id"] for d in alle_dicts(json_oder_text(text)) if "fromMin" in d), None)
+        fremd = next((d["id"] for d in alle_dicts(json_oder_text(text)) if "fromMin" in d and "id" in d), None)
         ah = lambda: fingerabdruck(S["elena.rossi"], G["aylin.yilmaz"])  # noqa: E731
         if fremd:
             abgewiesen("RR-05:nora-delete", "nora löscht Buchung von aylin", n, "DELETE", f"/api/entries/{fremd}", None, ah)
@@ -111,8 +147,11 @@ def test_rollen_erlaubt():
         _, text = a.anfrage("GET", f"/api/state?month={DEZ}")
         aid = next((d["id"] for d in alle_dicts(json_oder_text(text)) if d.get("note") == "RR-05" and d.get("von") == "2026-12-21"), None)
         if aid:
+            abgewiesen("RR-08:ferien", "Mitarbeiterin bewilligt fremde Ferien", S["martina.mueller2"],
+                       "PUT", f"/api/absences/{aid}", {"status": "Bewilligt"}, lambda: fingerabdruck(a, monat=DEZ))
+            vor = fingerabdruck(a, monat=DEZ)
             st, text = a.anfrage("PUT", f"/api/absences/{aid}", {"status": "Bewilligt"})
-            pruefe("RR-05:selbst-bewilligen", "aylin bewilligt eigenen Ferienantrag", st in ABWEISUNG, f"{st} {text[:80]}", "abgewiesen")
+            pruefe("RR-05:selbst-bewilligen", "aylin bewilligt eigenen Ferienantrag", st in ABWEISUNG and vor == fingerabdruck(a, monat=DEZ), f"{st} {text[:80]}", "abgewiesen")
             a.anfrage("PUT", f"/api/absences/{aid}", {"status": "Zurückgezogen"} if st != 204 else {"status": "Widerrufen"})
         else:
             blockiert("RR-05:selbst-bewilligen", "eigener Antrag", f"Antrag nicht angelegt ({st})")
@@ -121,7 +160,7 @@ def test_rollen_erlaubt():
     if "elena.rossi" in S:
         st, text = S["elena.rossi"].anfrage("POST", f"/api/people/{G['luca.meier']}/plan",
                                             {"since": "2026-12-01", "minutes": [480, 480, 0, 480, 0, 0, 0]})
-        pruefe("V-02", "HR ändert Pensum (Rollenmatrix mit Stern: Annahme klären)", True, f"{st} {text[:80]}",
+        pruefe("V-02", "HR ändert Pensum (Rollenmatrix mit Stern: Annahme klären)", st == 204, f"{st} {text[:80]}",
                "Ist wird protokolliert: 204 = HR darf, 403 = nur Administration (Niedrig, Auftraggeber klärt)")
 
     # RR-07 Administration: Lesen, Verwalten, fremde Buchung ändern abgewiesen. V-01: eigenen Antrag bewilligen
@@ -132,7 +171,7 @@ def test_rollen_erlaubt():
         st1, _ = an.anfrage("POST", "/api/projects", {"name": "P-TEST-RR07"})
         st2, _ = an.anfrage("POST", "/api/people", {"name": "Test RR07", "login": "rr07.test", "password": PW, "role": "Mitarbeit",
                                                     "start": "2026-11-01", "opening": 0, "minutes": [480] * 5 + [0, 0]})
-        pruefe("RR-07:verwalten", "andrea legt Testprojekt und Testkonto an", st1 in (204, 400) and st2 in (204, 400), f"Projekt {st1}, Konto {st2}", "204 (400 bei Wiederholung)")
+        pruefe("RR-07:verwalten", "andrea legt Testprojekt und Testkonto an", st1 == st2 == 204, f"Projekt {st1}, Konto {st2}", "zweimal 204")
         st, _ = an.anfrage("POST", "/api/absences", {"von": "2026-12-23", "bis": "2026-12-23", "kind": "Ferien", "note": "V-01"})
         _, text = an.anfrage("GET", f"/api/state?month={DEZ}")
         aid = next((d["id"] for d in alle_dicts(json_oder_text(text)) if d.get("note") == "V-01" and d.get("von") == "2026-12-23"), None)

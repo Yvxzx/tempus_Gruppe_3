@@ -1,28 +1,8 @@
 #!/usr/bin/env python3
-"""
-Tempus 1.1.0 – Befüllungsskript (Konzept Abschnitt 5, «Datenhaltung und Ausgangszustand»)
-
-Variante A aus F13: legt die Konten aus Anhang A in der LOKALEN Kopie der Demodatenbank an
-und erzeugt die Ausgangsbuchungen. Läuft nur gegen 127.0.0.1.
-
-Voraussetzung: frisch zurückgesetzte Demodatenbank (Konzept Abschnitt 5), Instanz läuft,
-konfig.json vorhanden (siehe api_test.py) mit zusätzlich  "konten": {"admin": "admin", ...}.
-Das Demo-Konto «admin» (Rolle Administration) legt die Konten an.
-
-Ablauf:
-  1. Projekte P-ALPHA, P-BETA, P-GAMMA, P-LAST anlegen
-  2. 50 Konten aus konten_anhang_a.csv anlegen (Eintritt 1.11.2026, Wochenplan aus Pensum)
-  3. Pensumwechsel chiara.bernasconi ab 16.11. (Mo–Mi), Projektleitungen setzen
-  4. November-Ausgangsbuchungen für nora, aylin, luca; Ferien aylin (Antrag aylin, Bewilligung HR)
-  5. Dezember (RR-08): 7.12. stefan.meier 3:00, stefan.meier2 5:00, martina.mueller2 2:00 auf P-GAMMA
-  6. Referenzexport (nur lesen) nach ./referenz/ und Kontrolle der Sollwerte
-  7. ids_generiert.json (wird von api_test.py automatisch gelesen)
-
-Alle Buchungen legt die Person selbst an (Konzept: nur die Person darf buchen).
-Ids werden aus Vorher-Nachher-Differenz der Personenliste gelesen, nicht geraten.
-"""
+"""Erstellt die Testdaten einmalig in einer frischen lokalen Demokopie."""
 import csv
 import datetime
+import hashlib
 import json
 import pathlib
 import sys
@@ -77,15 +57,23 @@ def alle_dicts(x):
 
 
 def main():
+    quelle = HIER.parents[1] / "Demodaten" / "tempus.sqlite3"
+    if hashlib.sha256(quelle.read_bytes()).hexdigest() != "02102128cbaa8ff66c06a6ccb0c6441907b4fbcb725721c9085c9f34c70415e0":
+        sys.exit("Geänderte Demodaten. Referenzwerte für AB-06 zuerst prüfen.")
     admin = Sitzung(KONFIG["konten"].get("admin", "admin"))
     if not admin.anmelden():
         sys.exit("Anmeldung admin fehlgeschlagen")
 
+    st, text = admin.anfrage("GET", "/api/state?month=2026-11")
+    muss(st, text, "Demo prüfen")
+    demo = json.loads(text)["people"]
+    if len(demo) != 50 or {p["login"] for p in demo} != (
+            {"admin", "hr", "nora", "luca", "samira", "mara", "jonas"} | {f"team{i:02}" for i in range(1, 44)}):
+        sys.exit("Unbekannter Ausgangsstand. Frische Demokopie erforderlich.")
     # 1 Projekte
     for name in ("P-ALPHA", "P-BETA", "P-GAMMA", "P-LAST"):
         st, text = admin.anfrage("POST", "/api/projects", {"name": name})
-        if st not in (204, 400):          # 400 = «Projektname bereits vorhanden», ok bei Wiederholung
-            muss(st, text, f"Projekt {name}")
+        muss(st, text, f"Projekt {name}")
     st, text = admin.anfrage("GET", "/api/project-report?month=2026-11")
     muss(st, text, "Projektliste")
     for d in alle_dicts(json_oder_text(text)):
@@ -115,7 +103,7 @@ def main():
     st, text = admin.anfrage("POST", f"/api/people/{IDS['chiara.bernasconi']}/plan",
                              {"since": "2026-11-16", "minutes": woche(60, {0, 1, 2})})
     if st not in (200, 204):
-        print(f"WARNUNG A5: Pensumwechsel nicht möglich ({st}) -> AB-04 blockiert")
+        sys.exit(f"Pensumwechsel fehlgeschlagen ({st})")
     for leiter, projekt in (("samira.frei", "P-ALPHA"), ("mara.vogel", "P-BETA"), ("rafael.costa", "P-GAMMA")):
         st, text = admin.anfrage("PUT", f"/api/projects/{IDS[projekt]}/lead", {"personId": IDS[leiter]})
         muss(st, text, f"Projektleitung {projekt}")
@@ -174,20 +162,23 @@ def main():
         muss(st, text, name)
         (ref / f"{name}.json").write_text(text, encoding="utf-8")
     st, text = admin.anfrage("GET", "/api/hr/hours?month=2026-11")
-    soll = {"Nora Keller": 168 * 60, "Aylin Yilmaz": 121 * 60, "Luca Meier": 104 * 60}
-    for p in json_oder_text(text):
-        if p["name"] in soll:
-            ist = p["sum"]["actual"]
-            print(f"Kontrolle {p['name']}: {ist} Min, Soll {soll[p['name']]} -> {'OK' if ist == soll[p['name']] else 'ABWEICHUNG'}")
+    soll = {"nora.keller": 168 * 60, "aylin.yilmaz": 121 * 60, "luca.meier": 104 * 60}
+    muss(st, text, "Kontrollsummen")
+    werte = {p["id"]: p["sum"]["actual"] for p in json.loads(text)}
+    for login, minuten in soll.items():
+        ist = werte.get(IDS[login])
+        print(f"{login}: {ist} / {minuten} Minuten")
+        if ist != minuten:
+            sys.exit("Ausgangsbuchungen weichen ab. Befüllung gestoppt.")
 
-    # 7 Ids für api_test.py
     st, text = SITZ["aylin.yilmaz"].anfrage("GET", "/api/state?month=2026-11")
-    fremd = [d["id"] for d in alle_dicts(json_oder_text(text)) if "fromMin" in d and "id" in d]
+    muss(st, text, "Buchungs-ID")
+    fremd = next(e for e in json.loads(text)["entries"] if e["day"] == "2026-11-03" and e["projectId"] == IDS["P-ALPHA"])
     ids_out = {"projekt_gamma_id": IDS["P-GAMMA"], "ids": {
         "aylin_id": IDS["aylin.yilmaz"], "stefan_id": IDS["stefan.meier"], "stefan2_id": IDS["stefan.meier2"],
-        "fremde_buchung_id": fremd[0] if fremd else 0}, "alle_ids": IDS}
+        "fremde_buchung_id": fremd["id"]}, "alle_ids": IDS, "demo_ids": [p["id"] for p in demo]}
     (HIER / "ids_generiert.json").write_text(json.dumps(ids_out, indent=1), encoding="utf-8")
-    print("Fertig. Referenzexport in ./referenz/, Ids in ids_generiert.json")
+    print("Fertig. Referenzexport in referenz/, IDs in ids_generiert.json")
 
 
 if __name__ == "__main__":

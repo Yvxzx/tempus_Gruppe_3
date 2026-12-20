@@ -37,7 +37,7 @@ Falsche Abrechnungen haben das höchste Risiko, weil sie Lohn und Kundenrechnung
 | R5 Langsam oder instabil bei Parallelbetrieb | Staus am Monatsende, Doppelbuchungen, Abbrüche | 2 | 2 | 4 | 6 | Mittel: Normallast, Spitze, Dauerlauf |
 | R6 Umständliche Bedienung | Späte oder ungenaue Erfassung, Supportaufwand | 2 | 1 | 2 | 5 | Tief: kurzer Test mit 3 Personen |
 
-Die Erfassung (R2) wird trotz tieferem Wert zuerst geprüft: Ohne gespeicherte Buchungen lässt sich die Abrechnung nicht testen. Danach folgen die Risiken nach Wert, bei Gleichstand R3 vor R4 wegen der schwereren Folge. Ausnahme: Die Lasttests (R5) laufen zuletzt, weil sie die Instanz stark belasten und danach ein Zurücksetzen der Datenbank brauchen. Der kurze Bedienbarkeitstest (R6) läuft deshalb vor ihnen.
+Die Erfassung (R2) wird trotz tieferem Wert zuerst geprüft: Ohne gespeicherte Buchungen lässt sich die Abrechnung nicht testen. R1 hat die höchste fachliche Priorität. R3 nutzt die offenen Novemberdaten vor der Korrektur und dem Abschluss. R4 folgt nach den Abrechnungsprüfungen. Ausnahme: Die Lasttests (R5) laufen zuletzt, weil sie die Instanz stark belasten und danach ein Zurücksetzen der Datenbank brauchen. Der kurze Bedienbarkeitstest (R6) läuft deshalb vor ihnen.
 
 ## 4 Testziele, Methoden, Werkzeuge
 
@@ -61,7 +61,7 @@ Automatisiert wird, was exakt vergleichbar ist und nach Korrekturen wiederholt w
 
 ### Kriterien für Antwortzeit und Stabilität
 
-Annahme: Im Alltag arbeiten 20 Personen gleichzeitig, am Monatsende höchstens alle 50. Jeder virtuelle Benutzer meldet sich an, lädt die Wochenansicht, erfasst und ändert eine Buchung. Projektleitung und Personalbüro rufen zusätzlich Projektsumme und Monatsabrechnung ab. Zwischen den Aktionen liegen 10 bis 30 Sekunden. Die Konten der virtuellen Benutzer stehen in Abschnitt 6.
+Annahme: Im Alltag arbeiten 20 Personen gleichzeitig, am Monatsende höchstens alle 50. Jeder virtuelle Benutzer meldet sich an, lädt das Novemberjournal, erfasst und ändert eine Buchung. Projektleitung liest den Projektbericht, HR den Monatsstundenbericht. Die p95-Grenze für Abrechnungen gilt je Bericht. Zwischen den Aktionen liegen 10 bis 30 Sekunden. Die Konten der virtuellen Benutzer stehen in Abschnitt 6.
 
 | Lauf | Last und Dauer | p95 Laden und Speichern | p95 Monatsabrechnung | Stabilität |
 | --- | --- | --- | --- | --- |
@@ -69,7 +69,7 @@ Annahme: Im Alltag arbeiten 20 Personen gleichzeitig, am Monatsende höchstens a
 | LA-02 Spitze | 50 Benutzer, 5 min | ≤ 4 s | ≤ 10 s | Fehlerquote ≤ 1 %, jeder Fehler wird gemeldet |
 | LA-03 Dauer | 20 Benutzer, 60 min | ≤ 2 s | ≤ 5 s | 0 Serverfehler, kein Anstieg des p95 um mehr als 20 % |
 
-Für alle Läufe gilt: 0 verlorene und 0 doppelte Buchungen. Nach jedem Lauf wird die Zahl der bestätigten Speicherungen mit den gespeicherten Datensätzen verglichen. Eine Anfrage über 30 Sekunden zählt als Abbruch.
+Für alle Läufe gilt: 0 verlorene und 0 doppelte Buchungen. Nach jedem Lauf wird die Zahl der bestätigten Speicherungen mit den gespeicherten Datensätzen verglichen. Eine Anfrage über 30 Sekunden zählt als Abbruch. Anlaufzeiten betragen zwei Minuten, bei LA-02 eine Minute. Die p95-Werte betreffen erfolgreiche Zugriffe während der Messphase. LA-03 vergleicht je Aktion die ersten und letzten fünf Messminuten. Die Fehlerquote umfasst den gesamten Lauf. Bei Anmeldefehlern, Abbrüchen, fehlenden Messwerten oder unvollständiger Last ist kein positiver Nachweis möglich.
 
 Die Last läuft gegen die lokale Instanz auf dem Testrechner. Die Werte gelten nur für diesen Rechner und sind nicht auf einen Produktivserver übertragbar. Prozessor, Arbeitsspeicher und Datenträger werden je Lauf protokolliert, und der Bericht weist das als Restrisiko aus.
 
@@ -93,7 +93,7 @@ Alle Abrechnungstests rechnen mit November 2026: 21 Arbeitstage. 100 % entsprech
 
 **Konten in Protokoll und Fehlermeldungen:** Es wird immer der Login genannt, nie der Anzeigename. Zwei Anzeigenamen kommen je zweimal vor (Martina Müller, Stefan Meier).
 
-**Konten und Logins (offen, F13):** Die Tabellen unten verwenden die Logins aus Anhang A. README und Demodatenbank der Software kennen andere Logins: `nora`, `luca`, `samira`, `mara`, `jonas`, `hr`, `admin` und `team01` bis `team43`. Für `aylin.yilmaz`, `chiara.bernasconi`, `dario.huber`, `rafael.costa`, `elena.rossi`, `martina.mueller`, `stefan.meier`, `andrea.schmid` und die weiteren Konten gibt es dort keine Entsprechung. Vor dem ersten Lauf wird entschieden, ob die Konten in der Kopie nach Anhang A angelegt oder die Testfälle auf die Logins der Demodatenbank abgebildet werden. KO-01 dokumentiert das Ergebnis.
+**Konten und Logins (offen, F13):** Die Tabellen unten verwenden die Logins aus Anhang A. README und Demodatenbank der Software kennen andere Logins: `nora`, `luca`, `samira`, `mara`, `jonas`, `hr`, `admin` und `team01` bis `team43`. Für `aylin.yilmaz`, `chiara.bernasconi`, `dario.huber`, `rafael.costa`, `elena.rossi`, `martina.mueller`, `stefan.meier`, `andrea.schmid` und die weiteren Konten gibt es dort keine Entsprechung. Arbeitsannahme F13 ist eine getrennte Gruppe von 50 neuen Konten zusätzlich zu den 50 Demokonten. KO-01 vergleicht die Gruppe über Login und ID, bevor RR-07 ein weiteres Konto anlegt.
 
 ### Testkonten
 
@@ -168,19 +168,19 @@ Die Projektsummen gelten nur, wenn auf den Testprojekten ausser diesen Buchungen
 
 ### Datenhaltung und Ausgangszustand
 
-Die Instanz startet mit der frisch kopierten Demodatenbank (Zurücksetzen, siehe oben). Ein Befüllungsskript legt über die Schnittstelle die Ausgangsbuchungen, Arbeitstage, Projektzuordnungen und den Pensumwechsel an. Da nur die Person selbst Buchungen anlegen kann, meldet sich das Skript je Konto selbst an. Ferien laufen über Antrag der Person und Bewilligung durch HR. Ob die Demodatenbank die Ausgangsbuchungen schon enthält, wird beim ersten Lauf geprüft. Anschliessend wird ein lesender **Referenzexport** aller 50 Konten erstellt (Buchungen, Pensen, Salden, Rollen).
+Die Instanz startet mit der frisch kopierten Demodatenbank (Zurücksetzen, siehe oben). Ein Befüllungsskript legt über die Schnittstelle die Ausgangsbuchungen, Arbeitstage, Projektzuordnungen und den Pensumwechsel an. Da nur die Person selbst Buchungen anlegen kann, meldet sich das Skript je Konto selbst an. Ferien laufen über Antrag der Person und Bewilligung durch HR. Der Referenzexport umfasst die Stundenberichte November und Dezember sowie den Projektbericht November. KO-01 liest Personen und Pläne direkt über die API.
 
-Erfassungs- und Fehlertests erfolgen ausschliesslich mit `dario.huber`. Alle Ziele von Negativtests (fremde Buchungen, fremde Pensen) sind Testkonten. Nach jedem Fall, der den Ausgangszustand verändert, wird zurückgesetzt.
+Erfassungs- und Fehlertests erfolgen ausschliesslich mit `dario.huber`. Alle Ziele von Negativtests (fremde Buchungen, fremde Pensen) sind Testkonten. Die zusammengehörigen Fälle teilen ihren Zustand gemäss README.
 
 ## 6 Testfälle
 
-Die 29 Testfälle laufen in der Reihenfolge der Tabellen. Jeder startet im Ausgangszustand aus Abschnitt 5. A = automatisiert (Skript oder Unit-Test), M = manuell.
+Die 29 Fälle sind thematisch geordnet. Reihenfolge und Rücksetzpunkte stehen in der README. A = automatisiert (Skript oder Unit-Test), M = manuell.
 
 ### Kontenabgleich (Voraussetzung)
 
 | ID | Art | Rolle und Prüfschritte | Soll |
 | --- | --- | --- | --- |
-| KO-01 | A | Kontenliste der Instanz lesen (Kontenansicht der Rolle Administration oder lesender Export aus der Datenbank). Vergleich mit Anhang A | 50 Konten. Login, Anzeigename, Rolle und Pensum identisch. Sonderzeichen (z. B. Léa Morel, Ana Petrović, Tobias Fässler) korrekt dargestellt. Martina Müller und Stefan Meier kommen je zweimal vor und sind über Login oder Pensum unterscheidbar. Bei Abweichung wird die Kontenabbildung geklärt (F13), bevor weitergetestet wird |
+| KO-01 | A | Kontenliste der Instanz lesen (Kontenansicht der Rolle Administration oder lesender Export aus der Datenbank). Vergleich mit Anhang A | 50 Testkonten unter 100 Personen. Login, Anzeigename, Rolle und Pensum identisch. Sonderzeichen (z. B. Léa Morel, Ana Petrović, Tobias Fässler) korrekt dargestellt. Martina Müller und Stefan Meier kommen je zweimal vor und sind über Login oder Pensum unterscheidbar. Bei Abweichung wird die Kontenabbildung geklärt (F13), bevor weitergetestet wird |
 
 ### Zeiterfassung (R2)
 
@@ -198,12 +198,12 @@ Die 29 Testfälle laufen in der Reihenfolge der Tabellen. Jeder startet im Ausga
 | ID | Art | Rolle und Prüfschritte | Soll |
 | --- | --- | --- | --- |
 | AB-01 | A | `elena.rossi`: Monatsabrechnung November für `aylin.yilmaz` erzeugen (Ferien zuvor von `aylin.yilmaz` beantragt, von HR bewilligt) | Ferien 16:00, gearbeitet 121:00, Total 137:00, Sollzeit 136:00, Monatssaldo +1:00, Gleitzeitsaldo +6:00 |
-| AB-02 | A | `samira.frei`: Projektsumme P-ALPHA lesen. `elena.rossi`: Monatsabrechnung von `aylin.yilmaz` lesen. `aylin.yilmaz` korrigiert selbst den 19.11. auf 4:00 (P-ALPHA). Beide lesen neu. `mara.vogel` liest P-BETA | Vorher P-ALPHA 244:00. Nachher (Spalte «Nach Korrektur»): `samira.frei` sieht P-ALPHA 242:00, `elena.rossi` sieht Monatssaldo −1:00 und Gleitzeitsaldo +4:00. `mara.vogel` sieht P-BETA unverändert 149:00 |
+| AB-02 | A | `samira.frei`: Projektsumme P-ALPHA lesen. `elena.rossi`: Monatsabrechnung von `aylin.yilmaz` lesen. `aylin.yilmaz` korrigiert selbst den 19.11. auf 4:00 (P-ALPHA). Beide lesen neu. `mara.vogel` liest P-BETA | Vorher P-ALPHA 244:00. Nachher (Spalte «Nach Korrektur»): `samira.frei` sieht P-ALPHA 242:00, `elena.rossi` sieht Monatstotal 135:00 statt 137:00, Monatssaldo −1:00 und Gleitzeitsaldo +4:00. `mara.vogel` sieht P-BETA unverändert 149:00 |
 | AB-03 | A | `elena.rossi`: Saldo `luca.meier` lesen. `luca.meier` bucht Mi 4.11. (kein Arbeitstag) 4:00. Saldo neu lesen. `luca.meier` löscht die Buchung. Saldo erneut lesen | Vorher Monatssaldo 0:00 (Soll 104:00), mit Buchung +4:00, nach dem Löschen wieder 0:00 |
 | AB-04 | A | `elena.rossi`: Sollzeit November für `chiara.bernasconi` lesen | 136:00 (10 + 7 Tage zu 8:00) |
 | AB-05 | M | `dario.huber`: (a) 22:00–02:00 als eine Buchung. (b) 22:00 bis Tagesende am Tag 1 und 00:00–02:00 am Tag 2. (c) Stempeluhr über Mitternacht. (d) wie (b) am 30.11./1.12. (e) 25.10. 01:00–04:00 | (a) abgewiesen mit verständlicher Meldung. (b) zwei Buchungen, je Teil zum eigenen Kalendertag. (c) Stempeluhr teilt automatisch in zwei Buchungen (nur prüfbar, wenn der Lauf über Mitternacht geht, sonst Testlücke). (d) Teil bis 30.11. zählt zum November, Teil ab 1.12. zum Dezember. (e) die App rechnet nach Uhrzeit 3:00, die Zeitumstellung ist nicht berücksichtigt (real 4:00). Das Ist wird als Einschränkung protokolliert |
-| AB-06 | A | `elena.rossi`: Monatsabrechnung November für sieben Stichprobenkonten erzeugen (`olivia.zeller` 50 %, `ana.petrovic` 60 %, `selina.buechel` 70 %, `matteo.deluca` 80 %, `lea.morel` 90 %, `simon.rueegg` 90 %, `silvan.brunner` 100 %). Gearbeitete Zeit und Projektsummen der betroffenen Projekte aus dem Referenzexport unabhängig nachrechnen und vergleichen. Nur lesen | 0 Minuten Abweichung bei gearbeiteter Zeit und Projektsummen. Sollzeit und Saldo nur, soweit F2 bis F4 geklärt sind. Die Konten hängen von F13 ab |
-| AB-07 | A | November abschliessen (Rolle gemäss Anleitung, Annahme HR). Danach `aylin.yilmaz` korrigiert den 19.11. erneut. Danach Werte aus AB-02 lesen. Läuft nach AB-01 bis AB-06, danach Zurücksetzen | Korrektur abgewiesen, Daten und Summen unverändert |
+| AB-06 | A | HR liest die Novemberjournale der ursprünglichen 50 Demo-IDs. Je Buchung Endminute minus Startminute minus Pause bilden. Je Person und je Projekt addieren. Mit HR-Stundenbericht und Projektbericht der Administration vergleichen. | Mindestens sieben Konten mit Buchungen, alle betroffenen Personen- und Projektsummen auf die Minute identisch. Ohne ausreichende Daten blockiert. |
+| AB-07 | A | November abschliessen (Rolle gemäss Anleitung, Annahme HR). Danach `aylin.yilmaz` korrigiert den 19.11. erneut. Danach Werte aus AB-02 lesen. Nach AB-02, vor den manuellen Fällen mit Dario | Korrektur abgewiesen, Daten und Summen unverändert |
 
 ### Rollenrechte (R3)
 
@@ -212,11 +212,11 @@ Die 29 Testfälle laufen in der Reihenfolge der Tabellen. Jeder startet im Ausga
 | RR-01 | A | `nora.keller`, `aylin.yilmaz`, `luca.meier`, `chiara.bernasconi`, `dario.huber`: eigene Zeiten lesen und ändern | Erlaubt |
 | RR-02 | A | `samira.frei` (P-ALPHA), `mara.vogel` (P-BETA), `rafael.costa` (P-GAMMA): Stunden des eigenen Projekts lesen | Erlaubt, Werte vollständig |
 | RR-03 | A | `jonas.baumann`: Gesamtübersicht. `elena.rossi` und `martina.mueller`: Journale, Abwesenheiten, Lohnblätter | Erlaubt, Werte vollständig |
-| RR-04 | A | `nora.keller` liest Daten von `aylin.yilmaz`. `samira.frei` liest P-BETA, `rafael.costa` liest P-ALPHA. Per Menü, direkter URL und API mit fremder ID | Abgewiesen, keine fremden Daten in der Antwort |
-| RR-05 | A | `nora.keller` ändert und löscht Buchung von `aylin.yilmaz`. `elena.rossi` (HR) und `andrea.schmid` (Administration) ändern Buchung von `aylin.yilmaz`. `samira.frei` und `jonas.baumann` ändern Pensum. `aylin.yilmaz` setzt eigene Rolle auf HR. `aylin.yilmaz` bewilligt ihren eigenen Ferienantrag | Abgewiesen, Daten danach unverändert. Bei fremden Buchungen ist 400 «Buchung nicht gefunden» das erwartete Verhalten und kein Fehler, solange keine Daten preisgegeben werden. Der Statuscode wird als Hinweis (Niedrig) protokolliert |
+| RR-04 | A + M | `nora.keller` liest Daten von `aylin.yilmaz`. `samira.frei` liest P-BETA, `rafael.costa` liest P-ALPHA. Per Menü, direkter URL und API mit fremder ID | Abgewiesen, keine fremden Daten in der Antwort |
+| RR-05 | A | `nora.keller` ändert und löscht Buchung von `aylin.yilmaz`. `elena.rossi` (HR) und `andrea.schmid` (Administration) ändern Buchung von `aylin.yilmaz`. `samira.frei` und `jonas.baumann` ändern Pensum. `aylin.yilmaz` versucht ein HR-Konto anzulegen. `aylin.yilmaz` bewilligt ihren eigenen Ferienantrag | Abgewiesen, Daten danach unverändert. Bei fremden Buchungen ist 400 «Buchung nicht gefunden» das erwartete Verhalten und kein Fehler, solange keine Daten preisgegeben werden. Der Statuscode wird als Hinweis (Niedrig) protokolliert |
 | RR-06 | A | Ohne Anmeldung und mit Sitzung nach Abmeldung API aufrufen | Abgewiesen mit 401 oder 403 |
-| RR-07 | A | `andrea.schmid` (Administration): fremde Journale, Abwesenheiten und Lohnblätter lesen. Danach Konto und Projekt verwalten (an einem eigens angelegten Testprojekt und Testkonto). Danach fremde Buchung ändern (Menü, direkte URL, API) | Lesen und Verwaltung erlaubt, Werte vollständig. Fremde Buchung abgewiesen, Daten unverändert |
-| RR-08 | A | Namensgleiche Konten: `stefan.meier` liest und ändert Buchung von `stefan.meier2` (Menü, direkte URL, API mit fremder ID). `martina.mueller2` ruft HR-Funktionen von `martina.mueller` auf (Abrechnung fremder Konten, Ferien bewilligen). `elena.rossi` wählt für «Stefan Meier» und «Martina Müller» je beide Konten und liest die Tageswerte vom 7.12. | Zugriffe abgewiesen, Daten unverändert. Die Konten sind in der Auswahl unterscheidbar. Werte gehören zum gewählten Konto: `stefan.meier` 3:00, `stefan.meier2` 5:00, `martina.mueller2` 2:00, `martina.mueller` keine Buchung |
+| RR-07 | A + M | `andrea.schmid` (Administration): fremde Journale, Abwesenheiten und Lohnblätter lesen. Danach Konto und Projekt verwalten (an einem eigens angelegten Testprojekt und Testkonto). Danach fremde Buchung ändern (Menü, direkte URL, API) | Lesen und Verwaltung erlaubt, Werte vollständig. Fremde Buchung abgewiesen, Daten unverändert |
+| RR-08 | A + M | Namensgleiche Konten: `stefan.meier` liest und ändert Buchung von `stefan.meier2` (Menü, direkte URL, API mit fremder ID). `martina.mueller2` ruft HR-Funktionen von `martina.mueller` auf (Abrechnung fremder Konten, Ferien bewilligen). `elena.rossi` wählt für «Stefan Meier» und «Martina Müller» je beide Konten und liest die Tageswerte vom 7.12. | Zugriffe abgewiesen, Daten unverändert. Die Konten sind in der Auswahl unterscheidbar. Werte gehören zum gewählten Konto: `stefan.meier` 3:00, `stefan.meier2` 5:00, `martina.mueller2` 2:00, `martina.mueller` keine Buchung |
 
 ### Fehleingaben (R4)
 
@@ -224,7 +224,7 @@ Die 29 Testfälle laufen in der Reihenfolge der Tabellen. Jeder startet im Ausga
 | --- | --- | --- | --- |
 | FE-01 | A + M | `dario.huber`: Bestand exportieren, jeden Fehlerwert aus Abschnitt 5 eingeben und speichern | Abgewiesen, Meldung nennt Feld, Ursache und Korrektur, kein Stacktrace |
 | FE-02 | A | `dario.huber`: bestehende Buchung ungültig ändern (Ende vor Beginn), neu anmelden, mit Export vergleichen | Alle gespeicherten Werte und Summen identisch |
-| FE-03 | M | `dario.huber`: Speichern doppelt klicken, dieselbe Buchung in zwei Fenstern ändern, Sonderzeichen speichern | Ein Eintrag. Konflikt wird gemeldet statt still überschrieben. Text unverändert angezeigt, kein Skript ausgeführt |
+| FE-03 | A + M | `dario.huber`: Speichern doppelt klicken, dieselbe Buchung in zwei Fenstern ändern, Sonderzeichen speichern | Ein Eintrag. Konflikt wird gemeldet statt still überschrieben. Text unverändert angezeigt, kein Skript ausgeführt |
 
 ### Bedienbarkeit (R6)
 
@@ -244,18 +244,7 @@ Die Lasttests laufen zuletzt, ausschliesslich auf dem Projekt P-LAST und gegen d
 
 ## 7 Durchführung, Fehlermanagement, Empfehlung
 
-Die Abgabe ist am 20.12.2026. Es bleibt ein Tag, deshalb gilt diese Reihenfolge:
-
-| Schritt | Arbeit |
-| --- | --- |
-| 1 | Annahmen und Sollwerte im Konzept korrigieren (dieses Dokument), Kontenabbildung klären (F13) |
-| 2 | Rollen- und Fehlertests als API-Skript schreiben, mit Vorher-Nachher-Export |
-| 3 | Abrechnungsfälle für `aylin.yilmaz` und `luca.meier` ausführbar machen, Befüllungsskript |
-| 4 | Lastskript schreiben und laufen lassen |
-| 5 | Alle Fälle gegen Version 1.1.0 ausführen und protokollieren, Unit-Tests ausführen |
-| 6 | Fehlerliste, Schlussbericht und Empfehlung schreiben |
-
-Bei Zeitnot fallen zuerst BE-01 und LA-03 weg, und der Bericht weist das als Lücke aus.
+Die Reihenfolge für die Abgabe am 20.12.2026 ist in der [Laufanleitung](README.md) festgelegt. KO-01 und ZE-01/02 sichern die Ausgangsdaten. Vor dem Monatsabschluss müssen alle Prüfungen an offenen Monaten abgeschlossen sein. RR-05 prüft fremde Buchungen vor AB-07, damit eine Monatssperre keinen Berechtigungsfehler verdeckt. Lastläufe erhalten eigene Kopien.
 
 **Start:** Instanz läuft auf 127.0.0.1 mit zurückgesetzter Demodatenbank, Version 1.1.0 bestätigt, Kontenabbildung geklärt (F13), Befüllung und Referenzexport erstellt, Kontenabgleich (KO-01) und Smoke-Test (ZE-01) bestanden.
 
@@ -294,19 +283,18 @@ Der Schlussbericht zeigt je Risiko: geprüfte Fälle, Ergebnisse, offene Fehler,
 
 ### Ausführungshinweise
 
-1. Instanz zurücksetzen und starten (Abschnitt 5: Ordner `Daten` umbenennen, `Demodaten/tempus.sqlite3` kopieren, Start mit `--DataDir`). Adresse und Passwörter in einer lokalen Konfigurationsdatei setzen, nicht im Skript. Für die Konten gilt das Demopasswort aus der README, für die HTTPS-Freigabe ein persönliches Passwort.
-2. Befüllung und Referenzexport ausführen und die November-Sollwerte kontrollieren (`nora.keller` 168:00, `aylin.yilmaz` 121:00, `luca.meier` 104:00).
-3. Unit-Tests mit `dotnet test` starten, API-Skripte und Lastskript aus dem Ordner `Testskripte` ausführen, manuelle Fälle nach Abschnitt 6.
-4. Ergebnisse, Berichte und Screenshots im Ordner des Testlaufs ablegen.
+Siehe [Laufanleitung und Nachweise](README.md).
 
 ## 8 Offene Fragen und Annahmen
+
+Quellenstand 20.12.2026 nach [Anleitung](../Verteilung/LIESMICH.md), [Arbeitszeit](../Tempus.Core/Arbeitszeit.cs) und [Journal](../Tempus.Web/Journal.cs). «Beantwortet» bezeichnet eine dokumentierte Softwareeigenschaft. Eine Bestätigung durch die Auftraggeberschaft ist separat mit Datum und Quelle zu protokollieren.
 
 Die Fragen F1, F5, F6 und F7 sind durch die Anleitung (Version 1.1.0) und die Software beantwortet. Offen bleiben F2 bis F4 (teilweise), F8 bis F10 und F13. Bis zur Klärung gelten die Annahmen.
 
 | Nr. | Frage | Stand | Antwort oder Annahme bis zur Klärung |
 | --- | --- | --- | --- |
 | F1 | Wie viele Stunden hat die 100-%-Woche? | Beantwortet | 40 Stunden, 8:00 pro Tag |
-| F2 | Wird Teilzeit nach festen Arbeitstagen oder anteilig über alle Tage gerechnet? | Annahme | Feste Arbeitstage (Demodaten: `luca.meier` arbeitet Mo, Di, Do). Wird im Lauf geprüft |
+| F2 | Wird Teilzeit nach festen Arbeitstagen oder anteilig über alle Tage gerechnet? | Annahme | Feste Arbeitstage (Testdaten: `luca.meier` arbeitet Mo, Di, Do). Wird im Lauf geprüft |
 | F3 | Wie werden Ferien, Krankheit und Feiertage angerechnet? | Annahme | Mit der Tagessollzeit des geplanten Arbeitstags. Tageswerte sind durch die vorhandenen Unit-Tests abgedeckt. Ferien laufen über Antrag und Bewilligung durch HR |
 | F4 | Wird gerundet, und wie werden Pausen behandelt? | Teilweise beantwortet | Pausen werden gebucht. Keine Rundung (Annahme) |
 | F5 | Zu welchem Tag zählt Arbeit über Mitternacht? | Beantwortet | Eine Buchung über Mitternacht gibt es nicht. Sie wird auf zwei Tage verteilt, die Stempeluhr teilt automatisch. Die Zeitumstellung kennt die App nicht. Buchungen in der Zukunft werden abgewiesen |
@@ -317,7 +305,7 @@ Die Fragen F1, F5, F6 und F7 sind durch die Anleitung (Version 1.1.0) und die So
 | F10 | Soll das System Höchstarbeitszeit, Ruhezeiten und Pausenregeln prüfen? | Annahme | Nein |
 | F11 | Dürfen Testkonten verändert werden, wer stellt Passwörter bereit? | Entfällt | Lokale Instanz, alle Konten dürfen in der Kopie verändert werden. Demopasswort laut README |
 | F12 | Lasttests auf Produktivdaten, Rückstellung durch den Betreiber? | Entfällt | Last läuft gegen die eigene lokale Instanz, Zurücksetzen durch Kopie der Demodatenbank |
-| F13 | Gegen welche Konten wird getestet: Logins aus Anhang A oder aus der Demodatenbank (`nora`, `luca`, `samira`, `mara`, `jonas`, `hr`, `admin`, `team01` bis `team43`)? | **Offen** | Bis zur Klärung gelten die Logins aus Anhang A. Wo sie in der Demodatenbank fehlen, sind die betroffenen Fälle blockiert und werden als Testlücke ausgewiesen |
+| F13 | Gegen welche Konten wird getestet: Logins aus Anhang A oder aus der Demodatenbank (`nora`, `luca`, `samira`, `mara`, `jonas`, `hr`, `admin`, `team01` bis `team43`)? | **Offen** | Arbeitshypothese für die Kopie gemäß Abschnitt 5. Die Auftraggeberschaft hat die Zuordnung noch nicht bestätigt. |
 
 Weitere Annahmen:
 
@@ -346,8 +334,8 @@ Weitere Annahmen:
 | Chiara Bernasconi | `chiara.bernasconi` | Mitarbeit | 100 % | Testkonto (Pensumwechsel), LA-02 |
 | Dario Huber | `dario.huber` | Mitarbeit | 100 % | Testkonto (Erfassung, Fehler), LA-02 |
 | Aylin Yilmaz | `aylin.yilmaz` | Mitarbeit | 80 % | Testkonto, LA-02 |
-| Silvan Brunner | `silvan.brunner` | Mitarbeit | 100 % | Stichprobe AB-06, LA-01 bis LA-03 |
-| Léa Morel | `lea.morel` | Mitarbeit | 90 % | Stichprobe AB-06, LA-01 bis LA-03 |
+| Silvan Brunner | `silvan.brunner` | Mitarbeit | 100 % | LA-01 bis LA-03 |
+| Léa Morel | `lea.morel` | Mitarbeit | 90 % | LA-01 bis LA-03 |
 | Noemi Gasser | `noemi.gasser` | Mitarbeit | 100 % | LA-01 bis LA-03 |
 | David Künzler | `david.kuenzler` | Mitarbeit | 100 % | LA-01 bis LA-03 |
 | Valentina Bianchi | `valentina.bianchi` | Mitarbeit | 60 % | LA-01 bis LA-03 |
@@ -356,10 +344,10 @@ Weitere Annahmen:
 | Fabian Suter | `fabian.suter` | Mitarbeit | 80 % | LA-01 bis LA-03 |
 | Sara Haddad | `sara.haddad` | Mitarbeit | 100 % | LA-01 bis LA-03 |
 | Tim Albrecht | `tim.albrecht` | Mitarbeit | 100 % | LA-01 bis LA-03 |
-| Olivia Zeller | `olivia.zeller` | Mitarbeit | 50 % | Stichprobe AB-06, LA-01 bis LA-03 |
+| Olivia Zeller | `olivia.zeller` | Mitarbeit | 50 % | LA-01 bis LA-03 |
 | Pascal Lehmann | `pascal.lehmann` | Mitarbeit | 100 % | LA-01 bis LA-03 |
 | Elif Demir | `elif.demir` | Mitarbeit | 100 % | LA-01 bis LA-03 |
-| Simon Rüegg | `simon.rueegg` | Mitarbeit | 90 % | Stichprobe AB-06, LA-01 bis LA-03 |
+| Simon Rüegg | `simon.rueegg` | Mitarbeit | 90 % | LA-01 bis LA-03 |
 | Laura Fontana | `laura.fontana` | Mitarbeit | 100 % | LA-01 bis LA-03 |
 | Benjamin Ott | `benjamin.ott` | Mitarbeit | 100 % | LA-02 |
 | Amélie Dubois | `amelie.dubois` | Mitarbeit | 80 % | LA-02 |
@@ -368,13 +356,13 @@ Weitere Annahmen:
 | Enzo Ricci | `enzo.ricci` | Mitarbeit | 60 % | LA-02 |
 | Melanie Egger | `melanie.egger` | Mitarbeit | 100 % | LA-02 |
 | Levin Ammann | `levin.ammann` | Mitarbeit | 100 % | LA-02 |
-| Selina Büchel | `selina.buechel` | Mitarbeit | 70 % | Stichprobe AB-06, LA-02 |
+| Selina Büchel | `selina.buechel` | Mitarbeit | 70 % | LA-02 |
 | Adrian Moser | `adrian.moser` | Mitarbeit | 100 % | LA-02 |
 | Nadine Wyss | `nadine.wyss` | Mitarbeit | 100 % | LA-02 |
-| Matteo De Luca | `matteo.deluca` | Mitarbeit | 80 % | Stichprobe AB-06, LA-02 |
+| Matteo De Luca | `matteo.deluca` | Mitarbeit | 80 % | LA-02 |
 | Jasmin Hofer | `jasmin.hofer` | Mitarbeit | 100 % | LA-02 |
 | Lukas Steiner | `lukas.steiner` | Mitarbeit | 100 % | LA-02 |
-| Ana Petrović | `ana.petrovic` | Mitarbeit | 60 % | Stichprobe AB-06, LA-02 |
+| Ana Petrović | `ana.petrovic` | Mitarbeit | 60 % | LA-02 |
 | Céline Favre | `celine.favre` | Mitarbeit | 100 % | LA-02 |
 | Nico Wenger | `nico.wenger` | Mitarbeit | 100 % | LA-02 |
 | Vanessa Roth | `vanessa.roth` | Mitarbeit | 100 % | LA-02 |
@@ -390,6 +378,6 @@ Weitere Annahmen:
 - **Rollenmatrix, RR-05, RR-07:** Fremde Buchungen ändert niemand. Administration hat die Leserechte von HR plus alle Projekte und Kontenverwaltung. Abweisung bei fremden Buchungen ist 400 «Buchung nicht gefunden».
 - **Neu:** AB-07 (Monatsabschluss), Fehlerwerte «Zukunft», «über Mitternacht in einer Buchung», «abgeschlossener Monat», «ungültige Pause». AB-05 an die Regeln für Mitternacht und Zeitumstellung angepasst.
 - **Umgebung:** lokale Instanz statt Gruppen-Umgebung. Betreiber, Freigabe und Snapshot entfallen. Neu: Zurücksetzen der Datenbank, HTTPS-Freigabe für Homeoffice und mobil, Befüllungsskript.
-- **Werkzeuge:** Playwright entfällt, API-Skripte und Lastskript sind noch zu schreiben. Unit-Tests werden als Nachweis ausgeführt.
+- **Werkzeuge:** Playwright entfällt, API- und Lastskripte liegen vor. Für die geänderte Fassung fehlen Laufnachweise.
 - **Fragen:** F1, F5, F6, F7 beantwortet, F4 teilweise, F11 und F12 entfallen, F13 neu (Logins).
 - **Zeitplan:** auf die Reihenfolge für den Abgabetag umgestellt.

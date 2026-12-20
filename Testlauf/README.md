@@ -1,35 +1,31 @@
 # Testlauf Tempus 1.1.0 – Ausführungshinweise
 
-Inhalt: `Testkonzept.md`, `Aufgabenstellung_und_Bewertungsraster.pdf`, `Testskripte/`, `Manuelle_Testfaelle.md`,
-`Testprotokoll.csv`, `Fehlerliste.md`, `Schlussbericht_Entwurf.md`, `Nachweise/`.
+[Konzept](Testkonzept.md) · [Protokoll](Testprotokoll.csv) · [Manuelle Fälle](Manuelle_Testfaelle.md) · [Fehler](Fehlerliste.md) · [Entscheid](Schlussbericht.md)
 
 ## Voraussetzungen
-.NET 10 SDK, Python 3.10+, (k6 für die Lasttests), Chrome/Edge. Nur Standardbibliothek in Python.
 
-## 1 Instanz zurücksetzen und starten (vor jedem Fall mit Ausgangszustand, nach jedem Lastlauf)
-1. App beenden. 2. Ordner `Daten` umbenennen (`Daten_alt_<Datum>`). 3. Neuen Ordner `Daten` anlegen, `Demodaten/tempus.sqlite3` hineinkopieren.
-4. Start im Projektstamm: `dotnet run --project Tempus.Web -- --Port 5184 --DataDir (Resolve-Path ./Daten).Path`
-5. Version/Build notieren (Anleitung, Startausgabe oder Datei `Tempus.Web.dll`) und in `konfig.json` unter `version` eintragen.
+Nur eine freigegebene, isolierte Kopie mit fiktiven Daten verwenden. Die Daten und Sollwerte beziehen sich auf November und Dezember 2026. Die festen Buchungen setzen einen Serverstand nach dem 11.12.2026 voraus. Lokalen Systemtest und bereitgestellten Testserver im Bericht unterscheiden. Abweichende Umgebung als Lücke ausweisen.
 
-## 2 Konfiguration
-`Testskripte/konfig.beispiel.json` nach `konfig.json` kopieren, Passwort eintragen (Demopasswort laut README), `tester` und `version` setzen.
-`konfig.json` nicht einchecken (steht in `.gitignore`).
+Benötigt werden ein vorhandenes .NET 10 SDK mit lokalen Build-Abhängigkeiten, Python ab 3.10 mit Standardbibliothek, k6 für Lastläufe und die Geräte aus der manuellen Checkliste. OS, Prozessor, RAM, Datenträger, Browser, Geräte, Netz, Toolversionen und tatsächlichen Build pro Lauf in [Nachweise](Nachweise/README.md) festhalten. Keine Passwörter, Cookies oder Zertifikate abgeben.
 
-## 3 Reihenfolge (Konzept Abschnitt 3 und 7)
-1. Unit-Tests (Nachweis für Tageswerte): `dotnet test > Testlauf/Nachweise/dotnet-test.log`
-2. Befüllung und Referenzexport: `cd Testlauf/Testskripte && python befuellung.py`
-   Kontrolle am Ende: nora 168:00, aylin 121:00, luca 104:00. Sonst Abbruch und melden.
-3. Alle automatisierten Fälle: `python alle_tests.py`
-   Schreibt `ergebnisse/<Zeitstempel>/` mit `ergebnisse.json`, `Testprotokoll_Lauf.csv`, `umgebung.txt`.
-   Verändert Daten (AB-02, AB-07) -> danach zurücksetzen (Schritt 1 und 2).
-4. Manuelle Fälle nach `Manuelle_Testfaelle.md` (ZE-03 bis ZE-06 brauchen die HTTPS-Freigabe: Start mit `--FreigabeIP`, PFX-Zertifikat, persönliches Passwort).
-5. Bedienbarkeit BE-01 (vor den Lasttests).
-6. Lasttests zuletzt, je Lauf zurücksetzen und `befuellung.py` ausführen. `PROJEKT_LAST` = Id von P-LAST (steht in `ids_generiert.json`):
-   `k6 run -e PW=<Passwort> -e LAUF=LA-01 -e PROJEKT_LAST=<id> lastskript.js` (ebenso LA-02, LA-03)
-   danach `python abgleich_last.py ergebnisse_LA-01.json LA-01`. CPU, RAM und Datenträger je Lauf notieren (Task-Manager-Screenshot).
-7. Ergebnisse eintragen: `Testprotokoll.csv` (aus `Testprotokoll_Lauf.csv` übernehmen), Fehler in `Fehlerliste.md`, `Schlussbericht_Entwurf.md` mit echten Ergebnissen füllen. Kritische Fehler innert 4 Arbeitsstunden melden.
-8. Nachweise (Screenshots, Logs, `ergebnisse/`, k6-JSON) in `Nachweise/` ablegen.
+## Ausgangszustand
 
-## Offene Punkte
-- F13: Dieses Paket setzt Variante A um (Konten aus Anhang A werden in der Kopie angelegt). AB-06 (Stichprobe aus der Demodatenbank) ist deshalb manuell.
-- Die Skripte wurden bisher nur auf Syntax und Importe geprüft, nicht gegen die laufende App. Beim ersten Lauf auftretende Skriptfehler zuerst korrigieren und als Skriptfehler (nicht als App-Fehler) protokollieren.
+1. App beenden und bisherigen Datenordner sichern. In einem neuen Ordner `Daten` die unveränderte Kopie von `Demodaten/tempus.sqlite3` ablegen. Im Projektstamm mit lokal wiederhergestellten Abhängigkeiten starten.
+   ```powershell
+   dotnet run --no-restore --project Tempus.Web -- --Port 5184 --DataDir (Resolve-Path ./Daten).Path
+   ```
+2. Unter `Testskripte` die Datei `konfig.beispiel.json` als private `konfig.json` kopieren. Tester, Version mit Build und Demopasswort eintragen. Die API-Skripte verwenden ausschliesslich http://127.0.0.1:5184.
+3. Im Skriptordner `python befuellung.py` einmal pro frischer Kopie. Die 50 ursprünglichen Konten bleiben für AB-06 erhalten. 50 weitere Konten aus Anhang A dienen als Testgruppe. Nora, Aylin und Luca müssen 168, 121 bzw. 104 Stunden aufweisen. Bei Abbruch Ursache dokumentieren und vor Wiederholung die Kopie erneuern. Referenzexport und IDs je Lauf separat sichern.
+
+## Reihenfolge und Nachweise
+
+1. Im Projektstamm `dotnet test Tempus.Test --no-restore --logger trx --results-directory Testlauf/Nachweise/UnitTests`. TRX und Test-Explorer mit Build archivieren. Der bisherige Screenshot betrifft den alten Stand.
+2. Im Skriptordner `python alle_tests.py`. KO-01, ZE-01/02, Rollen- und Fehlerprüfungen sowie Abrechnung einschliesslich AB-06 laufen zusammen. RR-07 legt ein zusätzliches Konto an. AB-07 schliesst Aylins November. JSON, Metadaten und CSV liegen unter `Nachweise/API/<Zeitstempel>`. Bei Abbruch bleiben spätere Fälle offen.
+3. **Kein Reset vor ZE-06.** Auf derselben Kopie nach der [Checkliste](Manuelle_Testfaelle.md) ZE-03 bis ZE-06, FE-01 M, FE-03, AB-05 und BE-01 dokumentieren. HTTPS nach [Anleitung](../Verteilung/LIESMICH.md) im privaten Netz mit demselben Datenordner. Darios Passwort erst nach den API-Prüfungen lokal ändern. Gerätezugriff ohne geeignetes Zertifikat als blockiert kennzeichnen.
+4. Je Lastprofil den Ausgangszustand inklusive Befüllung erneuern. Im Skriptordner die Umgebungsvariable PW lokal mit dem Testpasswort belegen. Pro Lauf LA-01 durch die jeweilige Kennung ersetzen.
+   ```powershell
+   k6 run -e LAUF=LA-01 lastskript.js
+   python abgleich_last.py ergebnisse_LA-01.json
+   ```
+   Auch nach einer Grenzwertverletzung auswerten. Vor jedem Reset Rohdaten, Konsolenprotokoll, Abgleich, CPU-, RAM- und Datenträgerverlauf unter `Nachweise/Last/<Lauf>/<Zeitstempel>` sichern. Ohne vollständigen Abgleich bleibt der Lauf offen.
+5. Teilprüfungen je Hauptfall zusammenführen. Ein Fehlschlag hat Vorrang, danach blockiert oder offen. Nur bei vollständiger Abdeckung bestanden. Belegpfade und Fehler-IDs im Protokoll verknüpfen. Kritische Abweichungen innert vier Arbeitsstunden melden. Korrekturen auf frischer Kopie nachprüfen und beide Läufe erhalten. Zweite Person wiederholt KO-01, ZE-01/02 und AB-02 mit identischem Build und vergleicht die Werte.

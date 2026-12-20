@@ -1,6 +1,6 @@
 # Fehlerliste Tempus 1.1.0
 
-Noch keine bestätigten Fehler, weil noch nichts ausgeführt wurde. Jeder Eintrag folgt der Vorlage aus Konzept Abschnitt 7. Klassen: Kritisch (Meldung innert 4 Arbeitsstunden), Hoch (am selben Tag), Mittel (täglich gesammelt), Niedrig (im Schlussbericht).
+Für die aktuelle Fassung liegen keine bestätigten Systemtestbefunde vor. Jeder Eintrag folgt der Vorlage aus Konzept Abschnitt 7. Klassen: Kritisch (Meldung innert 4 Arbeitsstunden), Hoch (am selben Tag), Mittel (täglich gesammelt), Niedrig (im Schlussbericht).
 
 ## Vorlage
 
@@ -18,6 +18,9 @@ Noch keine bestätigten Fehler, weil noch nichts ausgeführt wurde. Jeder Eintra
 | Nachweis | Screenshot oder Log |
 | Klasse | |
 | Status | offen / behoben / nachgetestet |
+| Meldung | Datum, Uhrzeit, Empfänger und Beleg |
+| Nachtest | Build, Datum, Tester/in, Ist, Status und Beleg |
+| Restrisiko | Auswirkung, Umgehung, Verantwortliche und Termin |
 
 ## Zu prüfende Verdachtsfälle aus der Code-Lesung (noch keine Fehler)
 
