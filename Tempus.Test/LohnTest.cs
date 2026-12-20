@@ -32,7 +32,6 @@ public class LohnTest
             true);
     }
 
-    // Stundenlohn
 
     [TestMethod]
     public void Berechne_Stundenlohn_CalculatesBasis()
@@ -76,7 +75,6 @@ public class LohnTest
         Assert.AreEqual(50m, result.Netto);
     }
 
-    // Monatslohn
 
     [TestMethod]
     public void Berechne_Monatslohn_VerwendetAnsatzAlsBasis()
@@ -107,7 +105,6 @@ public class LohnTest
         Assert.AreEqual(5100m, result.Brutto);
     }
 
-    // Abzüge
 
     [TestMethod]
     public void Berechne_WithAbzuegen_BerechnetNetto()
@@ -148,8 +145,6 @@ public class LohnTest
         Assert.AreEqual(75m, result.Netto);
     }
 
-    // Rundung
-
     [TestMethod]
     public void Berechne_Stundenlohn_RundetAufZweiDezimalstellen()
     {
@@ -169,8 +164,6 @@ public class LohnTest
 
         Assert.AreEqual(0.01m, result.Basis);
     }
-
-    // Ungültige Eingaben
 
     [TestMethod]
     [DataRow("Tageslohn")]
@@ -247,7 +240,6 @@ public class LohnTest
             () => Lohn.Berechne(eingabe, 120));
     }
 
-    // Brutto und Abzüge
 
     [TestMethod]
     public void Berechne_NegativeBrutto_ThrowsFachfehler()
@@ -286,8 +278,6 @@ public class LohnTest
         Assert.AreEqual(100m, result.Abzuege);
         Assert.AreEqual(0m, result.Netto);
     }
-
-    // Grenzwerte
 
     [TestMethod]
     public void Berechne_ZeroMinutes_ReturnsZeroAsBasis()
